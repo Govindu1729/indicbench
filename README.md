@@ -1,81 +1,85 @@
-# 🇮🇳 IndicBench – India's AI Benchmark Suite
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Built with Next.js](https://img.shields.io/badge/Built_with-Next.js-black?logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![Bun Runtime](https://img.shields.io/badge/Runtime-Bun-white?logo=bun)](https://bun.sh/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
+# IndicBench
 
-**IndicBench** is one of the first open‑source benchmark platforms built specifically to evaluate AI models on Indian‑centric tasks.  
-From understanding legal documents in Hindi to solving JEE problems, we measure what matters for India.
+**Benchmarks for Indian AI. Built in India, for Indian problems.**
 
----
+[![Live](https://img.shields.io/badge/live-indicbench.iitgn.ac.in-8B5CF6?style=flat-square)](https://indicbench.iitgn.ac.in)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org)
+[![Bun](https://img.shields.io/badge/runtime-Bun-white?style=flat-square&logo=bun)](https://bun.sh)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
-## 🧭 Why IndicBench?
-
-Most global benchmarks (MMLU, GLUE, HELM) are designed for Western contexts and English.  
-India speaks **22 official languages**, has its own legal system, unique financial infrastructure (UPI, GST), and a diverse cultural landscape.
-
-IndicBench bridges this gap by providing **domain‑specific, culturally aware** benchmarks that help:
-
-- **Researchers** – test models on real Indian problems.
-- **Enterprises** – choose the right model for Indian users.
-- **Policymakers** – understand AI capabilities and risks in the Indian ecosystem.
-- **Developers** – build and evaluate AI systems that truly serve India.
+</div>
 
 ---
 
-## ✨ What's Inside?
+Ask GPT-4 to summarise a US tax return and it does fine. Ask it whether a transaction violates an RBI circular, or which IPC section applies to a FIR scenario, or how much GST applies to a specific HSN code — and suddenly the model is guessing.
 
-| Feature | Description |
-|--------|-------------|
-| 📊 **Leaderboard** | Real‑time rankings with filters for category, difficulty, and provider. |
-| 🔍 **Model Comparison** | Side‑by‑side performance view – accuracy, latency, cost, and more. |
-| 🧪 **Live Evaluation** | Run your own test against any benchmark using your preferred LLM. |
-| 📈 **Analytics Dashboard** | Heatmaps, trend lines, and cost‑performance trade‑offs. |
-| 🗂️ **5 Domain Categories** | Legal, Healthcare, Fintech, Vernacular, Education – 17+ benchmarks. |
-| 🌍 **Multilingual** | Hindi, Tamil, Bengali, Hinglish, and more. |
+Global benchmarks were never built for this. MMLU doesn't know what UPI is. HELM has no opinion on NEP 2020. And almost nothing tests a model's grasp of Hinglish, the way most Indians actually type.
 
----
+IndicBench is an attempt to fix that. It's an open platform that evaluates LLMs on tasks that only make sense in an Indian context — legal, financial, healthcare, vernacular, education — with a live leaderboard, side-by-side model comparison, and the ability to run your own evaluations.
 
-## ⚡ Quick Start
+## What's actually being tested
 
-Get IndicBench running on your machine in under 2 minutes:
+Five domains, sixteen benchmarks, each grounded in real Indian institutions and instruments — not translated versions of American tests.
+
+| Domain | Benchmarks | What it checks |
+|---|---|---|
+| **Legal** | IPC Section Reasoning · Constitutional Law QA · GST Compliance · Contract Drafting | Does the model know the IPC, the Constitution, the Contract Act of 1872 — and GST rates/HSN codes? |
+| **Fintech** | UPI Transaction Reasoning · RBI Compliance · Income Tax Computation · Credit Scoring | Anomaly detection in UPI flows, compliance against RBI circulars, old vs new tax regime math, CIBIL-style scoring. |
+| **Healthcare** | Ayushman Bharat Comprehension · Indian Pharmacopeia · Rural Healthcare Triage | Scheme eligibility, drug/dosage standards per Indian Pharmacopeia, triage in rural scenarios. |
+| **Vernacular** | Hindi Logical Reasoning · Hinglish Code-Mixed QA · Tamil & Bengali Reasoning | Reasoning in pure Hindi, in code-mixed Hinglish, and across Dravidian + Indo-Aryan scripts. |
+| **Education** | NEP 2020 Comprehension · JEE/NEET-Style Reasoning | Policy literacy and competitive-exam problem solving in Indian formats. |
+
+Every benchmark ships with a difficulty rating and question count; the full set lives in [`prisma/seed.ts`](prisma/seed.ts) if you want to see exactly what's in scope.
+
+## The platform
+
+- **Leaderboard** — model rankings you can slice by domain, difficulty, and provider.
+- **Model comparison** — accuracy, latency, and cost side by side, because a model that's right but 10× the price is a different decision.
+- **Run your own eval** — point any LLM at any benchmark and get a score.
+- **Analytics** — heatmaps and cost-performance curves across the board.
+
+Built with Next.js, Prisma, and a Bun toolchain. Deployed at **[indicbench.iitgn.ac.in](https://indicbench.iitgn.ac.in)**.
+
+## Why this exists
+
+India has 22 official languages, its own legal code, UPI-scale digital payments, and a public health scheme with hundreds of millions of beneficiaries. The models deployed here are increasingly the same global ones everyone else uses — but nobody was measuring how well they handle *this* context.
+
+IndicBench exists so that researchers, enterprises, and policymakers can answer that question with data instead of vibes.
+
+## Getting it running
 
 ```bash
 git clone https://github.com/Govindu1729/indicbench.git
 cd indicbench
 bun install
 cp .env.example .env
-bun run db:generate && bun run db:push
+bunx prisma db push
 bunx prisma db seed
 bun run dev
 ```
 
----
+The app runs on `localhost:3000`. Database setup details are in [docs](docs/).
 
-## 📚 Documentation
+## Docs
 
-- **[Architecture & Setup](docs/SETUP.md)** – Detailed setup guide
-- **[BenchLM Integration](docs/BENCHLM-INTEGRATION.md)** – External data sync
-- **[API Reference](docs/API.md)** – Full API documentation
+- [BenchLM integration](docs/BENCHLM-INTEGRATION.md) — syncing external evaluation data
+- [Database schema](docs/db/) — Prisma models and relationships
 
----
+## Contributing
 
-## 🔗 Links
+The benchmarks are only as good as the people who stress-test them. If you spot a flawed question, a missing domain, or a model that scored unfairly — open an issue or a PR. See the contributing guide to get started.
 
-- **Live Site**: https://indicbench.iitgn.ac.in
-- **IIT Gandhinagar**: https://www.iitgn.ac.in
-- **IndiaAI Mission**: https://indiaai.gov.in
+## License
 
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please read our [Contributing Guide](CONTRIBUTING.md) before submitting PRs.
+MIT. Use it, fork it, cite it.
 
 ---
 
-## 📄 License
+<div align="center">
 
-MIT License - See [LICENSE](LICENSE) file for details.
+<sub>part of the IndiaAI Mission ecosystem · built at IIT Gandhinagar</sub>
+
+</div>
