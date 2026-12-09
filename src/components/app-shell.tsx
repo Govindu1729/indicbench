@@ -27,7 +27,7 @@ import { AnnouncementBanner } from "@/components/announcement-banner";
 import { HeroSection } from "@/components/hero-section";
 import { CategoryCards } from "@/components/category-cards";
 import { DifferentiatorsSection } from "@/components/differentiators-section";
-import { IndiaCartogram } from "@/components/india-cartogram";
+import { IndiaMapHeatmap } from "@/components/india-map-heatmap";
 import { LeaderboardSection } from "@/components/leaderboard-section";
 import { LeaderboardFilters } from "@/components/leaderboard-filters";
 import { ModelCompare } from "@/components/model-compare";
@@ -413,8 +413,8 @@ function IndicBenchApp({ initialData }: { initialData: InitialPageData }) {
               {/* Key Differentiators */}
               <DifferentiatorsSection />
 
-              {/* India AI Landscape Cartogram */}
-              <IndiaCartogram />
+              {/* India AI Landscape — animated state map */}
+              <IndiaMapHeatmap />
 
               {/* Model Carousel */}
               <div className="container mx-auto px-4 py-8 md:py-12">
