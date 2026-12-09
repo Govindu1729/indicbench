@@ -200,10 +200,10 @@ export function Footer() {
           {/* Upper section: brand + social links */}
           <div className="flex flex-col md:flex-row items-center justify-between py-6 gap-4">
             <div className="flex items-center gap-3">
-              <span className="text-lg font-[family-name:var(--font-playfair)] font-bold text-gradient-saffron">
+              <span className="text-lg font-sans font-bold text-gradient-saffron">
                 IndicBench
               </span>
-              <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium bg-[rgba(245,158,11,0.08)] border border-[rgba(245,158,11,0.2)] text-[#f59e0b] score-badge-glow badge-shine">
+              <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium bg-[rgba(245,158,11,0.08)] border border-[rgba(245,158,11,0.2)] text-[#f59e0b]">
                 v2.1
               </span>
               {/* Made in India badge */}
@@ -278,7 +278,7 @@ export function Footer() {
             <div className="flex items-center gap-3 text-[10px] text-[#55556a]">
               <span className="inline-flex items-center gap-1">
                 <Terminal className="h-3 w-3" />
-                <kbd className="px-1 py-0.5 rounded bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.08)] font-[family-name:var(--font-geist-mono)]">⌘K</kbd>
+                <kbd className="px-1 py-0.5 rounded bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.08)] font-mono">⌘K</kbd>
                 to search
               </span>
               <span className="inline-flex items-center gap-1.5">

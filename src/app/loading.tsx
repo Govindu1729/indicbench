@@ -54,7 +54,7 @@ export default function Loading() {
           {/* Logo text */}
           <div>
             <div
-              className="text-2xl font-bold font-[family-name:var(--font-playfair)]"
+              className="text-2xl font-bold font-sans"
               style={{
                 background: "linear-gradient(135deg, #f59e0b, #10b981)",
                 WebkitBackgroundClip: "text",

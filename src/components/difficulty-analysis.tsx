@@ -135,7 +135,7 @@ export function DifficultyAnalysis({ benchmarksData, isLoading }: DifficultyAnal
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Benchmark Difficulty Analysis
           </motion.h2>
@@ -190,7 +190,7 @@ export function DifficultyAnalysis({ benchmarksData, isLoading }: DifficultyAnal
                   {/* Avg Score */}
                   <div className="flex items-baseline gap-2 mb-4">
                     <span
-                      className="text-3xl font-bold font-[family-name:var(--font-geist-mono)] tabular-nums"
+                      className="text-3xl font-bold font-mono tabular-nums"
                       style={{ color: group.color }}
                     >
                       {group.avgScore.toFixed(1)}
@@ -207,7 +207,7 @@ export function DifficultyAnalysis({ benchmarksData, isLoading }: DifficultyAnal
                             {bm.name}
                           </span>
                           <span
-                            className="font-[family-name:var(--font-geist-mono)] tabular-nums shrink-0"
+                            className="font-mono tabular-nums shrink-0"
                             style={{ color: group.color }}
                           >
                             {bm.avgScore.toFixed(1)}
@@ -254,7 +254,7 @@ export function DifficultyAnalysis({ benchmarksData, isLoading }: DifficultyAnal
                 </div>
                 <div className="text-xs text-[#8b8b9e] mt-0.5">
                   Average score:{" "}
-                  <span className="text-[#ef4444] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                  <span className="text-[#ef4444] font-mono tabular-nums">
                     {hardest.avgScore.toFixed(1)}
                   </span>{" "}
                   across all models
@@ -283,7 +283,7 @@ export function DifficultyAnalysis({ benchmarksData, isLoading }: DifficultyAnal
                 </div>
                 <div className="text-xs text-[#8b8b9e] mt-0.5">
                   Average score:{" "}
-                  <span className="text-[#10b981] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                  <span className="text-[#10b981] font-mono tabular-nums">
                     {easiest.avgScore.toFixed(1)}
                   </span>{" "}
                   across all models

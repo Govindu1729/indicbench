@@ -103,7 +103,7 @@ export function DomainRadar({ modelsData, isLoading }: DomainRadarProps) {
           transition={{ duration: 0.5 }}
           className="text-center mb-8"
         >
-          <h2 className="text-xl font-bold md:text-2xl font-[family-name:var(--font-playfair)] text-shadow-glow-saffron">
+          <h2 className="text-xl font-bold md:text-2xl font-sans">
             Domain Radar
           </h2>
           <p className="text-sm text-[#8b8b9e] mt-1">

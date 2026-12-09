@@ -296,7 +296,7 @@ export function LeaderboardFilters({
                       step={1}
                       className="[&_[data-slot=slider-track]]:bg-[rgba(255,255,255,0.08)] [&_[data-slot=slider-range]]:bg-[#f59e0b] [&_[data-slot=slider-thumb]]:border-[#f59e0b] [&_[data-slot=slider-thumb]]:bg-[#0a0a0f]"
                     />
-                    <div className="flex items-center justify-between text-[11px] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums">
                       <span className="text-[#8b8b9e]">{scoreRange[0]}</span>
                       <span className="text-[#55556a]">—</span>
                       <span className="text-[#8b8b9e]">{scoreRange[1]}</span>

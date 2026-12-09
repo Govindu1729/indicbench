@@ -57,7 +57,7 @@ function ScoreBar({
       transition={{ duration: 0.3, delay }}
       className="flex items-center gap-3 group"
     >
-      <span className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums w-5 text-[#55556a]">
+      <span className="text-xs font-mono tabular-nums w-5 text-[#55556a]">
         #{rank}
       </span>
       <div className="flex-1 min-w-0">
@@ -87,7 +87,7 @@ function ScoreBar({
         </div>
       </div>
       <span
-        className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums font-bold w-10 text-right"
+        className="text-xs font-mono tabular-nums font-bold w-10 text-right"
         style={{ color }}
       >
         {score.toFixed(1)}
@@ -178,7 +178,7 @@ export function CategoryDeepDive({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Category Deep Dive
           </motion.h2>
@@ -231,7 +231,7 @@ export function CategoryDeepDive({
                 >
                   <Icon className="h-4 w-4 mx-auto mb-2" style={{ color: stat.color }} />
                   <div
-                    className="text-lg font-bold font-[family-name:var(--font-geist-mono)] tabular-nums"
+                    className="text-lg font-bold font-mono tabular-nums"
                     style={{ color: stat.color }}
                   >
                     {typeof stat.value === "number" ? stat.value.toFixed(stat.value % 1 === 0 ? 0 : 1) : stat.value}
@@ -317,7 +317,7 @@ export function CategoryDeepDive({
                           </div>
                         </div>
                         <span
-                          className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums font-bold"
+                          className="text-xs font-mono tabular-nums font-bold"
                           style={{ color: catColor }}
                         >
                           {bmAvg}

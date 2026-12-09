@@ -180,7 +180,7 @@ export function LeaderboardSnapshot({
                       className="flex items-center gap-3 p-2.5 rounded-lg bg-[rgba(255,255,255,0.03)]"
                     >
                       <div
-                        className={`h-7 w-7 rounded-lg flex items-center justify-center text-xs font-bold font-[family-name:var(--font-geist-mono)] ${
+                        className={`h-7 w-7 rounded-lg flex items-center justify-center text-xs font-bold font-mono ${
                           idx === 0
                             ? "bg-[#fbbf2420] text-[#fbbf24]"
                             : idx === 1
@@ -200,7 +200,7 @@ export function LeaderboardSnapshot({
                           {entry.model.provider}
                         </div>
                       </div>
-                      <div className="text-sm font-bold font-[family-name:var(--font-geist-mono)] tabular-nums text-[#10b981]">
+                      <div className="text-sm font-bold font-mono tabular-nums text-[#10b981]">
                         {entry.overallScore.toFixed(1)}
                       </div>
                     </div>

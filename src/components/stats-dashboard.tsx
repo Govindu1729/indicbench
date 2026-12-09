@@ -167,7 +167,7 @@ export function StatsDashboard({ modelsData, statsData }: StatsDashboardProps) {
             {/* Current value */}
             <div className="flex items-baseline gap-1 mt-1">
               <span
-                className="text-lg font-bold font-[family-name:var(--font-geist-mono)] tabular-nums"
+                className="text-lg font-bold font-mono tabular-nums"
                 style={{ color: spark.color }}
               >
                 {spark.values.length > 0

@@ -126,7 +126,7 @@ function SpinningNumber({ target, isActive }: { target: number; isActive: boolea
   }, [target, isActive]);
 
   return (
-    <span className="font-[family-name:var(--font-geist-mono)] tabular-nums">
+    <span className="font-mono tabular-nums">
       {display.toFixed(1)}
     </span>
   );
@@ -193,7 +193,7 @@ export function ScorePredictor({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Score Predictor
           </motion.h2>
@@ -288,7 +288,7 @@ export function ScorePredictor({
 
                   {/* Predict Button */}
                   <button
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#f59e0b] px-6 py-3 text-sm font-semibold text-[#0a0a0f] transition-all hover:bg-[#fbbf24] disabled:opacity-40 disabled:cursor-not-allowed pulse-glow-saffron"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#f59e0b] px-6 py-3 text-sm font-semibold text-[#0a0a0f] transition-all hover:bg-[#fbbf24] disabled:opacity-40 disabled:cursor-not-allowed"
                     disabled={!selectedModel || !selectedDomain || isPredicting}
                     onClick={handlePredict}
                   >
@@ -323,7 +323,7 @@ export function ScorePredictor({
                         Predicted Score
                       </div>
                       <div
-                        className="text-4xl font-bold font-[family-name:var(--font-geist-mono)] tabular-nums mb-1"
+                        className="text-4xl font-bold font-mono tabular-nums mb-1"
                         style={{ color: scoreColor }}
                       >
                         <SpinningNumber
@@ -331,7 +331,7 @@ export function ScorePredictor({
                           isActive={isPredicting}
                         />
                       </div>
-                      <div className="text-xs text-[#55556a] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                      <div className="text-xs text-[#55556a] font-mono tabular-nums">
                         ± {prediction.confidence} confidence interval
                       </div>
 
@@ -347,7 +347,7 @@ export function ScorePredictor({
                           transition={{ duration: 1, ease: "easeOut" }}
                         />
                       </div>
-                      <div className="flex items-center justify-between mt-1 text-[9px] text-[#55556a] font-[family-name:var(--font-geist-mono)]">
+                      <div className="flex items-center justify-between mt-1 text-[9px] text-[#55556a] font-mono">
                         <span>0</span>
                         <span>100</span>
                       </div>
@@ -381,7 +381,7 @@ export function ScorePredictor({
                                 </span>
                               </div>
                               <span
-                                className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums font-medium"
+                                className="text-xs font-mono tabular-nums font-medium"
                                 style={{
                                   color:
                                     sm.score >= 80

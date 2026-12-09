@@ -162,7 +162,7 @@ export function RecentEvaluations({ leaderboardData, benchmarksData, isLoading }
         <div className="text-center mb-10">
           <div className="relative flex items-center justify-center gap-3 mb-2">
             <SectionNumber number="08" />
-            <h2 className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]">
+            <h2 className="text-2xl font-bold md:text-3xl font-sans">
               Recent Evaluations
             </h2>
             {/* LIVE indicator badge */}
@@ -231,13 +231,13 @@ export function RecentEvaluations({ leaderboardData, benchmarksData, isLoading }
                   {/* Score with mini gauge */}
                   <div className="flex items-center gap-1.5 shrink-0">
                     <MiniFeedGauge score={entry.score} />
-                    <span className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]">
+                    <span className="text-xs font-mono tabular-nums text-[#f5f5f7]">
                       {entry.score.toFixed(1)}
                     </span>
                   </div>
 
                   {/* Relative time */}
-                  <span className="text-[10px] text-[#55556a] shrink-0 tabular-nums font-[family-name:var(--font-geist-mono)]">
+                  <span className="text-[10px] text-[#55556a] shrink-0 tabular-nums font-mono">
                     {entry.relativeTime}
                   </span>
 

@@ -314,7 +314,7 @@ export function DataExportCenter({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Data Export Center
           </motion.h2>
@@ -363,7 +363,7 @@ export function DataExportCenter({
                   </p>
 
                   {/* Preview */}
-                  <div className="text-[10px] text-[#55556a] font-[family-name:var(--font-geist-mono)] mb-3">
+                  <div className="text-[10px] text-[#55556a] font-mono mb-3">
                     {opt.preview}
                   </div>
 
@@ -428,7 +428,7 @@ export function DataExportCenter({
             <span className="inline-flex items-center gap-2 glass-card px-4 py-2 text-[11px] text-[#8b8b9e]">
               <CheckCircle2 className="h-3 w-3 text-[#10b981]" />
               Total exports:{" "}
-              <span className="text-[#f5f5f7] font-[family-name:var(--font-geist-mono)]">
+              <span className="text-[#f5f5f7] font-mono">
                 {Object.values(exportStats).reduce((s, v) => s + v.count, 0)}
               </span>
             </span>

@@ -101,7 +101,7 @@ export function CategoryRingChart({ statsData, modelsData }: CategoryRingChartPr
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Category Performance
           </motion.h2>
@@ -179,7 +179,7 @@ export function CategoryRingChart({ statsData, modelsData }: CategoryRingChartPr
 
                 {/* Center text */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center transform">
-                  <div className="text-3xl font-bold font-[family-name:var(--font-geist-mono)] tabular-nums gradient-text-animated">
+                  <div className="text-3xl font-bold font-mono tabular-nums">
                     {overallAvg}
                   </div>
                   <div className="text-[10px] text-[#55556a] uppercase tracking-widest mt-1">
@@ -217,7 +217,7 @@ export function CategoryRingChart({ statsData, modelsData }: CategoryRingChartPr
                         {ring.name}
                       </span>
                       <span
-                        className="text-sm font-[family-name:var(--font-geist-mono)] tabular-nums font-bold"
+                        className="text-sm font-mono tabular-nums font-bold"
                         style={{ color: ring.color }}
                       >
                         {ring.score}

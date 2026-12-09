@@ -106,7 +106,7 @@ function RankMedal({ rank }: { rank: number }) {
     );
   }
   return (
-    <span className="text-sm text-[#55556a] font-[family-name:var(--font-geist-mono)] tabular-nums w-7 text-center">{rank}</span>
+    <span className="text-sm text-[#55556a] font-mono tabular-nums w-7 text-center">{rank}</span>
   );
 }
 
@@ -117,7 +117,7 @@ function CategoryScorePill({ value }: { value: number | undefined | null }) {
   if (value == null) return <span className="text-[#55556a] text-xs">—</span>;
   const color = value >= 80 ? "#10b981" : value >= 60 ? "#f59e0b" : value >= 40 ? "#f97316" : "#ef4444";
   return (
-    <span className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums" style={{ color }}>{value.toFixed(1)}</span>
+    <span className="text-xs font-mono tabular-nums" style={{ color }}>{value.toFixed(1)}</span>
   );
 }
 
@@ -269,7 +269,7 @@ export function LeaderboardSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="text-center sm:text-left text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+              className="text-center sm:text-left text-2xl font-bold md:text-3xl font-sans"
             >
               Leaderboard
             </motion.h2>
@@ -513,7 +513,7 @@ export function LeaderboardSection({
                       <div className="flex items-center gap-2 cursor-default">
                         <ScoreGauge score={entry.overallScore} size={32} strokeWidth={2.5} />
                         <MiniSparkline score={entry.overallScore} />
-                        <span className="text-sm font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]">
+                        <span className="text-sm font-mono tabular-nums text-[#f5f5f7]">
                           {entry.overallScore.toFixed(1)}
                         </span>
                       </div>
@@ -536,7 +536,7 @@ export function LeaderboardSection({
                   <div className="hidden lg:block w-16 text-right">
                     <CategoryScorePill value={entry.categoryScores?.education} />
                   </div>
-                  <div className="hidden xl:block w-20 text-right text-xs text-[#55556a] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                  <div className="hidden xl:block w-20 text-right text-xs text-[#55556a] font-mono tabular-nums">
                     {entry.numBenchmarks}
                   </div>
                 </motion.div>
@@ -590,7 +590,7 @@ export function LeaderboardSection({
                         <div key={entry.model.id} className="rounded-xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)] p-3 space-y-2">
                           <div className="flex items-center justify-between gap-1">
                             <span className="text-xs font-medium text-[#f5f5f7] truncate">{entry.model.name}</span>
-                            <span className="text-lg font-bold font-[family-name:var(--font-geist-mono)] tabular-nums" style={{ color: scoreColor }}>
+                            <span className="text-lg font-bold font-mono tabular-nums" style={{ color: scoreColor }}>
                               {entry.overallScore.toFixed(1)}
                             </span>
                           </div>
@@ -603,7 +603,7 @@ export function LeaderboardSection({
                                 <div className="flex-1 h-1 rounded-full bg-[rgba(255,255,255,0.06)] overflow-hidden">
                                   <div className="h-full rounded-full bg-[#f59e0b]" style={{ width: `${val}%` }} />
                                 </div>
-                                <span className="text-[9px] font-[family-name:var(--font-geist-mono)] tabular-nums w-6 text-right" style={{ color: val >= 80 ? "#10b981" : val >= 60 ? "#f59e0b" : "#f97316" }}>
+                                <span className="text-[9px] font-mono tabular-nums w-6 text-right" style={{ color: val >= 80 ? "#10b981" : val >= 60 ? "#f59e0b" : "#f97316" }}>
                                   {val.toFixed(0)}
                                 </span>
                               </div>

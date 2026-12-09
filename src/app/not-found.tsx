@@ -38,7 +38,7 @@ export default function NotFound() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="text-7xl font-bold font-[family-name:var(--font-playfair)] mb-2"
+          className="text-7xl font-bold font-sans mb-2"
           style={{
             background: "linear-gradient(135deg, #f59e0b, #f97316)",
             WebkitBackgroundClip: "text",

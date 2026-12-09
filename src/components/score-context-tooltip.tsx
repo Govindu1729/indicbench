@@ -138,7 +138,7 @@ export function ScoreContextTooltip({
           <div className="flex items-center justify-between">
             <span className="text-[10px] text-[#55556a] uppercase tracking-wider font-medium">Percentile Rank</span>
             <div className="flex items-center gap-1.5">
-              <span className="text-sm font-bold font-[family-name:var(--font-geist-mono)] tabular-nums" style={{ color: percentileColor }}>
+              <span className="text-sm font-bold font-mono tabular-nums" style={{ color: percentileColor }}>
                 Top {100 - percentile}%
               </span>
               <span className="text-[9px] px-1.5 py-0.5 rounded-full" style={{ backgroundColor: `${percentileColor}15`, color: percentileColor, border: `1px solid ${percentileColor}30` }}>
@@ -150,7 +150,7 @@ export function ScoreContextTooltip({
           {/* Comparison to average */}
           <div className="flex items-center justify-between text-xs">
             <span className="text-[#8b8b9e]">vs Average</span>
-            <span className={`font-[family-name:var(--font-geist-mono)] tabular-nums font-medium ${diffFromAvg > 0 ? "text-[#10b981]" : diffFromAvg < 0 ? "text-[#ef4444]" : "text-[#55556a]"}`}>
+            <span className={`font-mono tabular-nums font-medium ${diffFromAvg > 0 ? "text-[#10b981]" : diffFromAvg < 0 ? "text-[#ef4444]" : "text-[#55556a]"}`}>
               {diffFromAvg > 0 ? "+" : ""}{diffFromAvg.toFixed(1)} pts
               {diffFromAvg > 0 ? " above" : diffFromAvg < 0 ? " below" : " at"} avg
             </span>
@@ -162,7 +162,7 @@ export function ScoreContextTooltip({
             <div className="mt-1 flex items-end gap-1">
               <MiniBellCurve score={score} mean={mean} stdDev={stdDev} />
             </div>
-            <div className="flex items-center justify-between mt-0.5 text-[8px] text-[#55556a] font-[family-name:var(--font-geist-mono)] tabular-nums">
+            <div className="flex items-center justify-between mt-0.5 text-[8px] text-[#55556a] font-mono tabular-nums">
               <span>{Math.round(Math.max(0, mean - 3 * stdDev))}</span>
               <span className="text-[#f59e0b]">▲ {score.toFixed(0)}</span>
               <span>{Math.round(Math.min(100, mean + 3 * stdDev))}</span>
@@ -187,7 +187,7 @@ export function ScoreContextTooltip({
                           style={{ width: `${val}%`, background: `linear-gradient(90deg, ${color}66, ${color})` }}
                         />
                       </div>
-                      <span className="text-[9px] font-[family-name:var(--font-geist-mono)] tabular-nums w-7 text-right" style={{ color }}>
+                      <span className="text-[9px] font-mono tabular-nums w-7 text-right" style={{ color }}>
                         {val.toFixed(0)}
                       </span>
                     </div>
@@ -202,13 +202,13 @@ export function ScoreContextTooltip({
             <div className="flex items-center justify-between text-[10px] text-[#55556a] pt-1 border-t border-[rgba(255,255,255,0.04)]">
               <div className="flex gap-3">
                 <span>Accuracy</span>
-                <span className="font-[family-name:var(--font-geist-mono)] text-[#f5f5f7]">
+                <span className="font-mono text-[#f5f5f7]">
                   {accuracy != null ? `${(accuracy * 100).toFixed(1)}%` : "\u2014"}
                 </span>
               </div>
               <div className="flex gap-3">
                 <span>F1</span>
-                <span className="font-[family-name:var(--font-geist-mono)] text-[#f5f5f7]">
+                <span className="font-mono text-[#f5f5f7]">
                   {f1Score != null ? f1Score.toFixed(3) : "\u2014"}
                 </span>
               </div>
@@ -219,7 +219,7 @@ export function ScoreContextTooltip({
           {modelRank != null && totalModels != null && (
             <div className="flex items-center justify-between text-[10px] text-[#55556a] pt-1 border-t border-[rgba(255,255,255,0.04)]">
               <span>Overall Rank</span>
-              <span className="font-[family-name:var(--font-geist-mono)] text-[#f5f5f7]">#{modelRank} of {totalModels}</span>
+              <span className="font-mono text-[#f5f5f7]">#{modelRank} of {totalModels}</span>
             </div>
           )}
         </div>

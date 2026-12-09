@@ -66,7 +66,7 @@ export function AnimatedCounter({
   }, [target, duration]);
 
   return (
-    <span ref={ref} className="font-[family-name:var(--font-geist-mono)] tabular-nums">
+    <span ref={ref} className="font-mono tabular-nums">
       {count.toLocaleString()}{suffix}
     </span>
   );

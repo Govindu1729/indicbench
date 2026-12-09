@@ -147,7 +147,7 @@ export function BenchmarkTimeline({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Benchmark Timeline
           </motion.h2>
@@ -276,7 +276,7 @@ export function BenchmarkTimeline({
                           <div className="flex items-center gap-1.5">
                             <TrendingUp className="h-3 w-3" style={{ color: scoreColor }} />
                             <span
-                              className="font-[family-name:var(--font-geist-mono)] tabular-nums font-medium"
+                              className="font-mono tabular-nums font-medium"
                               style={{ color: scoreColor }}
                             >
                               {entry.avgScore.toFixed(1)}
@@ -286,7 +286,7 @@ export function BenchmarkTimeline({
                         </div>
 
                         {/* Desktop date on the opposite side */}
-                        <div className="hidden md:block absolute top-4 text-[10px] text-[#55556a] font-[family-name:var(--font-geist-mono)]">
+                        <div className="hidden md:block absolute top-4 text-[10px] text-[#55556a] font-mono">
                           {isLeft ? (
                             <span className="right-full mr-4 absolute">
                               {formatMonth(entry.date)}

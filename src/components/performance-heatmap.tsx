@@ -100,7 +100,7 @@ export function PerformanceHeatmap({ modelsData, benchmarksData, isLoading }: Pe
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Performance Heatmap
           </motion.h2>
@@ -167,7 +167,7 @@ export function PerformanceHeatmap({ modelsData, benchmarksData, isLoading }: Pe
                       >
                         {score > 0 && (
                           <span
-                            className="text-[10px] font-bold font-[family-name:var(--font-geist-mono)] tabular-nums"
+                            className="text-[10px] font-bold font-mono tabular-nums"
                             style={{ color: getHeatTextColor(score) }}
                           >
                             {score.toFixed(0)}
@@ -182,7 +182,7 @@ export function PerformanceHeatmap({ modelsData, benchmarksData, isLoading }: Pe
                       <div className="space-y-0.5">
                         <div className="font-medium">{model.name}</div>
                         <div className="text-[#8b8b9e]">{benchmarks[colIdx]?.name}</div>
-                        <div>Score: <span className="font-[family-name:var(--font-geist-mono)] font-bold">{score.toFixed(1)}</span></div>
+                        <div>Score: <span className="font-mono font-bold">{score.toFixed(1)}</span></div>
                       </div>
                     </TooltipContent>
                   </Tooltip>

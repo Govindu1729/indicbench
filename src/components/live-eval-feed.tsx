@@ -122,7 +122,7 @@ export function LiveEvalFeed({ leaderboardData, benchmarksData, isLoading }: Liv
       <div className="container mx-auto px-4 max-w-lg">
         {/* Header */}
         <div className="flex items-center justify-center gap-3 mb-6">
-          <h3 className="text-lg font-bold font-[family-name:var(--font-playfair)] text-[#f5f5f7]">
+          <h3 className="text-lg font-bold font-sans text-[#f5f5f7]">
             Live Evaluation Feed
           </h3>
           {/* Live badge with pulsing green dot */}
@@ -172,7 +172,7 @@ export function LiveEvalFeed({ leaderboardData, benchmarksData, isLoading }: Liv
                   </div>
 
                   {/* Score value */}
-                  <span className="text-xs font-bold font-[family-name:var(--font-geist-mono)] tabular-nums shrink-0"
+                  <span className="text-xs font-bold font-mono tabular-nums shrink-0"
                     style={{
                       color: entry.score >= 80 ? "#10b981" : entry.score >= 60 ? "#f59e0b" : "#f97316",
                     }}
@@ -181,7 +181,7 @@ export function LiveEvalFeed({ leaderboardData, benchmarksData, isLoading }: Liv
                   </span>
 
                   {/* Relative time */}
-                  <span className="text-[10px] text-[#55556a] shrink-0 tabular-nums font-[family-name:var(--font-geist-mono)]">
+                  <span className="text-[10px] text-[#55556a] shrink-0 tabular-nums font-mono">
                     {entry.relativeTime}
                   </span>
                 </motion.div>

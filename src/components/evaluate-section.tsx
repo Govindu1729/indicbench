@@ -79,7 +79,7 @@ function StepIndicator({ currentStep }: { currentStep: EvalStep }) {
                   </motion.div>
                 ) : (
                   <span
-                    className={`text-xs font-bold font-[family-name:var(--font-geist-mono)] ${
+                    className={`text-xs font-bold font-mono ${
                       isActive ? "text-[#0a0a0f]" : "text-[#8b8b9e]"
                     }`}
                   >
@@ -143,11 +143,11 @@ function EvalProgressBar({ progress, timeRemaining }: { progress: number; timeRe
         />
       </div>
       <div className="flex items-center justify-between text-[11px]">
-        <span className="text-[#8b8b9e] font-[family-name:var(--font-geist-mono)]">
+        <span className="text-[#8b8b9e] font-mono">
           {Math.round(progress)}%
         </span>
         {timeRemaining > 0 && (
-          <span className="text-[#55556a] font-[family-name:var(--font-geist-mono)]">
+          <span className="text-[#55556a] font-mono">
             ~{timeRemaining}s remaining
           </span>
         )}
@@ -161,6 +161,7 @@ export function EvaluateSection({ benchmarksData, modelsData, isLoading, onEvalC
   const [selectedBenchmark, setSelectedBenchmark] = useState<string>("");
   const [evaluating, setEvaluating] = useState(false);
   const [result, setResult] = useState<EvaluateResponse["results"] | null>(null);
+  const [resultUnavailable, setResultUnavailable] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   // Progress tracking
@@ -185,6 +186,7 @@ export function EvaluateSection({ benchmarksData, modelsData, isLoading, onEvalC
     if (!selectedModel || !selectedBenchmark) return;
     setEvaluating(true);
     setResult(null);
+    setResultUnavailable(null);
     setError(null);
     setEvalProgress(0);
     setTimeRemaining(5);
@@ -213,8 +215,13 @@ export function EvaluateSection({ benchmarksData, modelsData, isLoading, onEvalC
       setTimeRemaining(0);
       // Small delay to show 100% before result
       await new Promise((r) => setTimeout(r, 400));
-      setResult(res.results);
-      onEvalComplete?.();
+      if (res.status === "unavailable") {
+        setResult(null);
+        setResultUnavailable(res.message ?? "Live evaluation is not yet available.");
+      } else {
+        setResult(res.results);
+        onEvalComplete?.();
+      }
     } catch (err: unknown) {
       if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
       if (timeIntervalRef.current) clearInterval(timeIntervalRef.current);
@@ -236,7 +243,7 @@ export function EvaluateSection({ benchmarksData, modelsData, isLoading, onEvalC
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Run Live Evaluation
           </motion.h2>
@@ -375,7 +382,7 @@ export function EvaluateSection({ benchmarksData, modelsData, isLoading, onEvalC
 
                   {/* Run Button */}
                   <button
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#f59e0b] px-6 py-3.5 text-base font-semibold text-[#0a0a0f] transition-all hover:bg-[#fbbf24] disabled:opacity-40 disabled:cursor-not-allowed pulse-glow-saffron"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#f59e0b] px-6 py-3.5 text-base font-semibold text-[#0a0a0f] transition-all hover:bg-[#fbbf24] disabled:opacity-40 disabled:cursor-not-allowed"
                     disabled={!selectedModel || !selectedBenchmark || evaluating}
                     onClick={handleRun}
                   >
@@ -401,6 +408,13 @@ export function EvaluateSection({ benchmarksData, modelsData, isLoading, onEvalC
                 </div>
               )}
 
+              {/* Evaluation unavailable (honest state — no fabricated scores) */}
+              {resultUnavailable && (
+                <div className="rounded-xl border border-[rgba(245,158,11,0.25)] bg-[rgba(245,158,11,0.06)] p-4 text-sm text-[#fbbf24]">
+                  {resultUnavailable}
+                </div>
+              )}
+
               {/* Results */}
               <AnimatePresence>
                 {result && (
@@ -421,13 +435,15 @@ export function EvaluateSection({ benchmarksData, modelsData, isLoading, onEvalC
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <ScoreGauge score={result.score} size={56} strokeWidth={3.5} />
+                        {result.score != null && (
+                          <ScoreGauge score={result.score} size={56} strokeWidth={3.5} />
+                        )}
                         <div className="text-right">
-                          <div className="text-2xl font-bold font-[family-name:var(--font-geist-mono)] tabular-nums gradient-text-gold">
-                            {result.score}%
+                          <div className="text-2xl font-bold font-mono tabular-nums text-[#fbbf24]">
+                            {result.score != null ? `${result.score}%` : "—"}
                           </div>
-                          <div className="text-xs text-[#55556a] font-[family-name:var(--font-geist-mono)]">
-                            {result.numCorrect}/{result.numTotal}
+                          <div className="text-xs text-[#55556a] font-mono">
+                            {result.numCorrect != null ? `${result.numCorrect}/${result.numTotal}` : `${result.numTotal} questions`}
                           </div>
                         </div>
                       </div>
@@ -440,16 +456,20 @@ export function EvaluateSection({ benchmarksData, modelsData, isLoading, onEvalC
                           <div
                             key={i}
                             className={`rounded-xl border p-3 text-sm transition-colors ${
-                              q.isCorrect
+                              q.isCorrect === true
                                 ? "border-[rgba(16,185,129,0.15)] bg-[rgba(16,185,129,0.04)]"
-                                : "border-[rgba(239,68,68,0.15)] bg-[rgba(239,68,68,0.04)]"
+                                : q.isCorrect === false
+                                  ? "border-[rgba(239,68,68,0.15)] bg-[rgba(239,68,68,0.04)]"
+                                  : "border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.02)]"
                             }`}
                           >
                             <div className="flex items-start gap-2">
-                              {q.isCorrect ? (
+                              {q.isCorrect === true ? (
                                 <CheckCircle2 className="h-4 w-4 mt-0.5 text-[#10b981] shrink-0" />
-                              ) : (
+                              ) : q.isCorrect === false ? (
                                 <XCircle className="h-4 w-4 mt-0.5 text-[#ef4444] shrink-0" />
+                              ) : (
+                                <span className="h-4 w-4 mt-0.5 shrink-0 rounded-full border border-[rgba(255,255,255,0.2)]" aria-hidden="true" />
                               )}
                               <div className="space-y-1 min-w-0">
                                 <div className="font-medium text-[#f5f5f7]">{q.question}</div>
@@ -457,10 +477,12 @@ export function EvaluateSection({ benchmarksData, modelsData, isLoading, onEvalC
                                   <span className="text-[#10b981]">Expected:</span>{" "}
                                   {q.expectedAnswer}
                                 </div>
-                                <div className="text-xs text-[#8b8b9e]">
-                                  <span className="text-[#55556a]">Model:</span>{" "}
-                                  {q.modelAnswer}
-                                </div>
+                                {q.modelAnswer != null && (
+                                  <div className="text-xs text-[#8b8b9e]">
+                                    <span className="text-[#55556a]">Model:</span>{" "}
+                                    {q.modelAnswer}
+                                  </div>
+                                )}
                               </div>
                             </div>
                           </div>

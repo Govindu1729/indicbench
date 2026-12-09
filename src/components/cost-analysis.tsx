@@ -125,7 +125,7 @@ export function CostAnalysis({ modelsData, isLoading }: CostAnalysisProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Cost Analysis Dashboard
           </motion.h2>
@@ -160,11 +160,11 @@ export function CostAnalysis({ modelsData, isLoading }: CostAnalysisProps) {
                   Best Value Model
                 </span>
               </div>
-              <div className="text-xl font-bold text-[#f5f5f7] font-[family-name:var(--font-geist-mono)]">
+              <div className="text-xl font-bold text-[#f5f5f7] font-mono">
                 {analysis.bestValue.name}
               </div>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-2xl font-bold text-[#10b981] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                <span className="text-2xl font-bold text-[#10b981] font-mono tabular-nums">
                   {analysis.bestValue.ratio.toFixed(1)}
                 </span>
                 <span className="text-xs text-[#8b8b9e]">score/$</span>
@@ -194,11 +194,11 @@ export function CostAnalysis({ modelsData, isLoading }: CostAnalysisProps) {
                   Most Expensive
                 </span>
               </div>
-              <div className="text-xl font-bold text-[#f5f5f7] font-[family-name:var(--font-geist-mono)]">
+              <div className="text-xl font-bold text-[#f5f5f7] font-mono">
                 {analysis.mostExpensive.name}
               </div>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-2xl font-bold text-[#f97316] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                <span className="text-2xl font-bold text-[#f97316] font-mono tabular-nums">
                   ${analysis.mostExpensive.cost.toFixed(4)}
                 </span>
                 <span className="text-xs text-[#8b8b9e]">/query</span>
@@ -228,11 +228,11 @@ export function CostAnalysis({ modelsData, isLoading }: CostAnalysisProps) {
                 </span>
               </div>
               <div className="flex items-baseline gap-1 mt-1">
-                <span className="text-lg font-bold text-[#10b981] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                <span className="text-lg font-bold text-[#10b981] font-mono tabular-nums">
                   ${analysis.costRange.min.toFixed(4)}
                 </span>
                 <span className="text-xs text-[#55556a]">—</span>
-                <span className="text-lg font-bold text-[#f97316] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                <span className="text-lg font-bold text-[#f97316] font-mono tabular-nums">
                   ${analysis.costRange.max.toFixed(4)}
                 </span>
               </div>
@@ -317,7 +317,7 @@ export function CostAnalysis({ modelsData, isLoading }: CostAnalysisProps) {
                       </span>
                       <span className="text-[#55556a]">|</span>
                       <span
-                        className="font-[family-name:var(--font-geist-mono)] tabular-nums"
+                        className="font-mono tabular-nums"
                         style={{ color: barColor }}
                       >
                         {item.score.toFixed(1)}

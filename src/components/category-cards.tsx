@@ -57,7 +57,7 @@ export function CategoryCards({ categories, onCategoryClick, activeCategory }: C
           transition={{ duration: 0.5 }}
           className="text-center mb-6"
         >
-          <h2 className="text-lg sm:text-xl font-bold md:text-2xl font-[family-name:var(--font-playfair)]">
+          <h2 className="text-lg sm:text-xl font-bold md:text-2xl font-sans">
             Benchmark Categories
           </h2>
           <p className="text-xs sm:text-sm text-[#8b8b9e] mt-1">
@@ -99,7 +99,7 @@ export function CategoryCards({ categories, onCategoryClick, activeCategory }: C
                   </div>
 
                   {/* Name */}
-                  <h3 className="mb-0.5 sm:mb-1 text-sm sm:text-base font-semibold font-[family-name:var(--font-playfair)] text-[#f5f5f7] truncate">
+                  <h3 className="mb-0.5 sm:mb-1 text-sm sm:text-base font-semibold font-sans text-[#f5f5f7] truncate">
                     {cat.name}
                   </h3>
 

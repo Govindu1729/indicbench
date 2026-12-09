@@ -174,7 +174,7 @@ export function EvaluationHistory({ latestEval }: EvaluationHistoryProps) {
         <div className="container mx-auto px-4">
           <div className="glass-card p-8 text-center max-w-lg mx-auto">
             <History className="h-10 w-10 mx-auto mb-3 text-[#55556a]" />
-            <h3 className="text-lg font-semibold font-[family-name:var(--font-playfair)] text-[#f5f5f7] mb-2">
+            <h3 className="text-lg font-semibold font-sans text-[#f5f5f7] mb-2">
               No Evaluation History
             </h3>
             <p className="text-sm text-[#8b8b9e]">
@@ -196,7 +196,7 @@ export function EvaluationHistory({ latestEval }: EvaluationHistoryProps) {
           <div>
             <div className="relative mb-1">
               <SectionNumber number="09" />
-              <h2 className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]">
+              <h2 className="text-2xl font-bold md:text-3xl font-sans">
                 Evaluation History
               </h2>
             </div>
@@ -231,7 +231,7 @@ export function EvaluationHistory({ latestEval }: EvaluationHistoryProps) {
               <CheckCircle2 className="h-3 w-3 text-[#10b981]" />
               {stats.passed} passed ({stats.passRate.toFixed(0)}%)
             </span>
-            <span>Avg score: <span className="font-[family-name:var(--font-geist-mono)] text-[#f5f5f7]">{stats.avgScore.toFixed(1)}</span></span>
+            <span>Avg score: <span className="font-mono text-[#f5f5f7]">{stats.avgScore.toFixed(1)}</span></span>
           </div>
         )}
 
@@ -283,13 +283,13 @@ export function EvaluationHistory({ latestEval }: EvaluationHistoryProps) {
                         <Clock className="h-3 w-3" />
                         <span title={formatAbsoluteTime(entry.timestamp)}>{formatRelativeTime(entry.timestamp)}</span>
                         <span>•</span>
-                        <span className="font-[family-name:var(--font-geist-mono)]">{entry.numCorrect}/{entry.numTotal} correct</span>
+                        <span className="font-mono">{entry.numCorrect}/{entry.numTotal} correct</span>
                       </div>
                     </div>
 
                     {/* Score */}
                     <div className="shrink-0 flex items-center gap-1.5">
-                      <span className="text-sm font-bold font-[family-name:var(--font-geist-mono)] tabular-nums" style={{ color: scoreColor }}>
+                      <span className="text-sm font-bold font-mono tabular-nums" style={{ color: scoreColor }}>
                         {entry.score.toFixed(1)}
                       </span>
                     </div>

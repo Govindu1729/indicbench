@@ -33,7 +33,7 @@ function ModelCard({
     >
       {/* Rank badge */}
       <div className="flex items-center justify-between mb-3">
-        <span className="text-[10px] font-semibold font-[family-name:var(--font-geist-mono)] text-[#55556a] uppercase tracking-wider">
+        <span className="text-[10px] font-semibold font-mono text-[#55556a] uppercase tracking-wider">
           #{model.rank}
         </span>
         <ProviderBadge provider={model.provider} />
@@ -48,7 +48,7 @@ function ModelCard({
       <div className="flex items-center gap-3">
         <ScoreGauge score={model.overallScore} size={40} strokeWidth={3} />
         <div>
-          <div className="text-xl font-bold font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]">
+          <div className="text-xl font-bold font-mono tabular-nums text-[#f5f5f7]">
             {model.overallScore.toFixed(1)}
           </div>
           <div className="text-[9px] text-[#55556a] uppercase tracking-wider">

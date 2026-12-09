@@ -46,7 +46,7 @@ function AnimatedValue({ target, suffix = "", duration = 1500 }: { target: numbe
   }, [target, duration]);
 
   return (
-    <span className="font-[family-name:var(--font-geist-mono)] tabular-nums">
+    <span className="font-mono tabular-nums">
       {target >= 10 ? count.toFixed(1) : count.toFixed(1)}
       {suffix}
     </span>
@@ -183,7 +183,7 @@ export function PerformanceSummaryCards({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Performance Summary
           </motion.h2>

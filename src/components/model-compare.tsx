@@ -98,7 +98,7 @@ export function ModelCompare({ data, isLoading }: ModelCompareProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Compare Models
           </motion.h2>
@@ -192,7 +192,7 @@ export function ModelCompare({ data, isLoading }: ModelCompareProps) {
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-2xl font-bold font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]">
+                    <div className="text-2xl font-bold font-mono tabular-nums text-[#f5f5f7]">
                       {model.overallScore.toFixed(1)}
                     </div>
                     <div className="text-[10px] text-[#55556a] uppercase tracking-wider">Overall</div>
@@ -271,7 +271,7 @@ export function ModelCompare({ data, isLoading }: ModelCompareProps) {
                             className="h-full rounded-md bg-gradient-to-r from-[rgba(245,158,11,0.3)] to-[rgba(245,158,11,0.15)] border border-[rgba(245,158,11,0.3)]"
                           />
                         </div>
-                        <span className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7] w-10 text-right">
+                        <span className="text-xs font-mono tabular-nums text-[#f5f5f7] w-10 text-right">
                           {cat.scoreA.toFixed(1)}
                         </span>
                       </div>
@@ -286,7 +286,7 @@ export function ModelCompare({ data, isLoading }: ModelCompareProps) {
                             className="h-full rounded-md bg-gradient-to-r from-[rgba(16,185,129,0.3)] to-[rgba(16,185,129,0.15)] border border-[rgba(16,185,129,0.3)]"
                           />
                         </div>
-                        <span className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7] w-10 text-right">
+                        <span className="text-xs font-mono tabular-nums text-[#f5f5f7] w-10 text-right">
                           {cat.scoreB.toFixed(1)}
                         </span>
                       </div>

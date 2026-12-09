@@ -45,7 +45,7 @@ import { ModelProfileDialog } from "@/components/model-profile-dialog";
 import { PerformanceHeatmap } from "@/components/performance-heatmap";
 import { ScoreDistribution } from "@/components/score-distribution";
 import { BackToTop } from "@/components/back-to-top";
-import { Confetti } from "@/components/confetti";
+
 import { EvaluationHistory } from "@/components/evaluation-history";
 import { ModelBattle } from "@/components/model-battle";
 import { CategoryDeepDive } from "@/components/category-deep-dive";
@@ -56,7 +56,7 @@ import { LeaderboardSnapshot } from "@/components/leaderboard-snapshot";
 import { DifficultyAnalysis } from "@/components/difficulty-analysis";
 import { PerformanceSummaryCards } from "@/components/performance-summary-cards";
 import { FeedbackWidget } from "@/components/feedback-widget";
-import { ParticleNetwork } from "@/components/particle-network";
+
 import { ModelCarousel } from "@/components/model-carousel";
 import { CategoryDonutChart } from "@/components/category-donut-chart";
 import { CategoryRingChart } from "@/components/category-ring-chart";
@@ -146,7 +146,6 @@ function IndicBenchApp() {
   const [modelProfileId, setModelProfileId] = useState<string | null>(null);
   const [modelProfileName, setModelProfileName] = useState<string | null>(null);
   const [modelProfileOpen, setModelProfileOpen] = useState(false);
-  const [showConfetti, setShowConfetti] = useState(false);
   const [leaderboardFilters, setLeaderboardFilters] = useState<FilterState | null>(null);
 
   // Fetch stats
@@ -189,8 +188,7 @@ function IndicBenchApp() {
   }, []);
 
   const handleEvalComplete = useCallback(() => {
-    setShowConfetti(true);
-    setTimeout(() => setShowConfetti(false), 2500);
+    // Evaluation completed — no celebration effects; results speak for themselves.
   }, []);
 
   const handleFiltersChange = useCallback((filters: FilterState) => {
@@ -204,12 +202,6 @@ function IndicBenchApp() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0a0a0f]">
-      {/* Particle Network Background */}
-      <ParticleNetwork />
-
-      {/* Confetti Celebration */}
-      <Confetti active={showConfetti} />
-
       {/* Announcement Banner */}
       <AnnouncementBanner />
 
@@ -222,7 +214,7 @@ function IndicBenchApp() {
               onClick={() => setActiveTab("overview")}
               className="flex items-center gap-2 mr-2 sm:mr-4 shrink-0"
             >
-              <span className="text-base sm:text-lg font-bold font-[family-name:var(--font-playfair)] gradient-text-saffron whitespace-nowrap">
+              <span className="text-base sm:text-lg font-bold font-sans text-[#f59e0b] whitespace-nowrap">
                 IndicBench
               </span>
               <span className="hidden sm:inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-medium bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.08)] text-[#8b8b9e]">
@@ -275,7 +267,7 @@ function IndicBenchApp() {
                 }}
               >
                 <span>Search</span>
-                <kbd className="px-1 py-0.5 rounded bg-[rgba(255,255,255,0.06)] text-[10px] font-[family-name:var(--font-geist-mono)]">⌘K</kbd>
+                <kbd className="px-1 py-0.5 rounded bg-[rgba(255,255,255,0.06)] text-[10px] font-mono">⌘K</kbd>
               </button>
             </div>
           </div>
@@ -320,9 +312,9 @@ function IndicBenchApp() {
                         Our Priority
                       </span>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-[family-name:var(--font-playfair)] mb-4">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-sans mb-4">
                       Benchmarking AI for{" "}
-                      <span className="gradient-text-saffron">Indian Use Cases</span>
+                      <span className="text-[#f59e0b]">Indian Use Cases</span>
                     </h2>
                     <p className="max-w-2xl mx-auto text-sm sm:text-base text-[#8b8b9e] leading-relaxed">
                       Generic benchmarks miss what matters for India. IndicBench evaluates AI models
@@ -354,7 +346,7 @@ function IndicBenchApp() {
                           </div>
 
                           {/* Title */}
-                          <h3 className="text-base sm:text-lg font-semibold font-[family-name:var(--font-playfair)] text-[#f5f5f7] mb-2">
+                          <h3 className="text-base sm:text-lg font-semibold font-sans text-[#f5f5f7] mb-2">
                             {useCase.title}
                           </h3>
 

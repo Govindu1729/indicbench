@@ -116,7 +116,7 @@ export function CategoryDonutChart({ categories }: CategoryDonutChartProps) {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className="text-3xl font-bold font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]"
+            className="text-3xl font-bold font-mono tabular-nums text-[#f5f5f7]"
           >
             {totalBenchmarks}
           </motion.span>
@@ -153,7 +153,7 @@ export function CategoryDonutChart({ categories }: CategoryDonutChartProps) {
             >
               {d.name}
             </span>
-            <span className="text-[10px] font-[family-name:var(--font-geist-mono)] tabular-nums text-[#55556a] ml-auto">
+            <span className="text-[10px] font-mono tabular-nums text-[#55556a] ml-auto">
               {d.value}
             </span>
           </motion.div>

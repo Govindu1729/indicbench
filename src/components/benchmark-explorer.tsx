@@ -370,7 +370,7 @@ export function BenchmarkExplorer({ data, isLoading, onBenchmarkClick }: Benchma
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Benchmark Explorer
           </motion.h2>
@@ -489,7 +489,7 @@ export function BenchmarkExplorer({ data, isLoading, onBenchmarkClick }: Benchma
             >
               <Bookmark className="h-3.5 w-3.5" />
               {bookmarks.length > 0 && (
-                <span className="font-[family-name:var(--font-geist-mono)]">{bookmarks.length}</span>
+                <span className="font-mono">{bookmarks.length}</span>
               )}
             </button>
 
@@ -505,8 +505,8 @@ export function BenchmarkExplorer({ data, isLoading, onBenchmarkClick }: Benchma
 
           {/* Result count */}
           <div className="mt-2 text-xs text-[#55556a]">
-            Showing <span className="text-[#8b8b9e] font-[family-name:var(--font-geist-mono)]">{sortedBenchmarks.length}</span> of{" "}
-            <span className="text-[#8b8b9e] font-[family-name:var(--font-geist-mono)]">{allBenchmarks.length}</span> benchmarks
+            Showing <span className="text-[#8b8b9e] font-mono">{sortedBenchmarks.length}</span> of{" "}
+            <span className="text-[#8b8b9e] font-mono">{allBenchmarks.length}</span> benchmarks
             {showBookmarksOnly && (
               <span className="ml-2 text-[#f59e0b]">★ Bookmarked only</span>
             )}
@@ -679,7 +679,7 @@ export function BenchmarkExplorer({ data, isLoading, onBenchmarkClick }: Benchma
                           {bm.description}
                         </p>
                         <div className="flex items-center gap-3 text-[11px]">
-                          <span className="text-[#8b8b9e] font-[family-name:var(--font-geist-mono)]">{bm.numQuestions} Qs</span>
+                          <span className="text-[#8b8b9e] font-mono">{bm.numQuestions} Qs</span>
                           <span className="inline-flex items-center gap-1 text-[10px] text-[#55556a]">
                             <Icon className="h-3 w-3" style={{ color: bm.categoryColor }} />
                             {bm.categoryName}
@@ -763,8 +763,8 @@ export function BenchmarkExplorer({ data, isLoading, onBenchmarkClick }: Benchma
                             {bm.difficulty}
                           </span>
                         </div>
-                        <div className="w-14 text-right text-xs text-[#8b8b9e] font-[family-name:var(--font-geist-mono)] tabular-nums">{bm.numQuestions}</div>
-                        <div className="w-16 text-right hidden sm:block text-xs font-bold font-[family-name:var(--font-geist-mono)] tabular-nums" style={{ color: scoreColor }}>
+                        <div className="w-14 text-right text-xs text-[#8b8b9e] font-mono tabular-nums">{bm.numQuestions}</div>
+                        <div className="w-16 text-right hidden sm:block text-xs font-bold font-mono tabular-nums" style={{ color: scoreColor }}>
                           {bm.topModelScore != null ? bm.topModelScore.toFixed(1) : "—"}
                         </div>
                         <div className="w-8">

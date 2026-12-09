@@ -109,7 +109,7 @@ function LargeScoreGauge({ score, label }: { score: number; label?: string }) {
           <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={strokeWidth} />
           <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke={color} strokeWidth={strokeWidth} strokeDasharray={circumference} strokeDashoffset={offset} strokeLinecap="round" className="transition-all duration-700" />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-xl font-bold font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]">
+        <span className="absolute inset-0 flex items-center justify-center text-xl font-bold font-mono tabular-nums text-[#f5f5f7]">
           {score.toFixed(0)}
         </span>
       </div>
@@ -208,15 +208,15 @@ export function ModelProfileDialog({ modelId, modelName, open, onOpenChange }: M
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="dark-dialog-content max-w-2xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-3 font-[family-name:var(--font-playfair)] text-xl">
+          <DialogTitle className="flex items-center gap-3 font-sans text-xl">
             <div className="relative">
               <ScoreGauge score={model.overallScore} size={48} strokeWidth={3} />
-              <span className="absolute inset-0 flex items-center justify-center text-xs font-bold font-[family-name:var(--font-geist-mono)] text-[#f5f5f7]">
+              <span className="absolute inset-0 flex items-center justify-center text-xs font-bold font-mono text-[#f5f5f7]">
                 {model.overallScore.toFixed(0)}
               </span>
             </div>
             <div>
-              <div className="gradient-text-saffron">{model.name}</div>
+              <div className="text-[#f59e0b]">{model.name}</div>
               <div className="flex items-center gap-2 mt-1">
                 <ProviderBadge provider={model.provider} />
                 <TierBadge score={model.overallScore} />
@@ -317,7 +317,7 @@ export function ModelProfileDialog({ modelId, modelName, open, onOpenChange }: M
                     className="glass-card p-3 flex flex-col items-center text-center"
                   >
                     <Icon className="h-4 w-4 mb-1" style={{ color: stat.color }} />
-                    <div className="text-lg font-bold font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]">
+                    <div className="text-lg font-bold font-mono tabular-nums text-[#f5f5f7]">
                       {stat.value}
                     </div>
                     <div className="text-[10px] text-[#55556a] uppercase tracking-wider">{stat.label}</div>
@@ -389,7 +389,7 @@ export function ModelProfileDialog({ modelId, modelName, open, onOpenChange }: M
                     <div className="flex items-center gap-2">
                       <Clock className="h-3.5 w-3.5 text-[#60a5fa]" />
                       <span className="text-[#8b8b9e]">Avg Latency:</span>
-                      <span className="text-[#f5f5f7] font-medium font-[family-name:var(--font-geist-mono)] tabular-nums">
+                      <span className="text-[#f5f5f7] font-medium font-mono tabular-nums">
                         {model.avgLatencyMs.toFixed(0)}ms
                       </span>
                     </div>
@@ -398,7 +398,7 @@ export function ModelProfileDialog({ modelId, modelName, open, onOpenChange }: M
                     <div className="flex items-center gap-2">
                       <DollarSign className="h-3.5 w-3.5 text-[#a78bfa]" />
                       <span className="text-[#8b8b9e]">Avg Cost:</span>
-                      <span className="text-[#f5f5f7] font-medium font-[family-name:var(--font-geist-mono)] tabular-nums">
+                      <span className="text-[#f5f5f7] font-medium font-mono tabular-nums">
                         ${model.avgCostUsd.toFixed(4)}
                       </span>
                     </div>
@@ -433,11 +433,11 @@ export function ModelProfileDialog({ modelId, modelName, open, onOpenChange }: M
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-medium text-[#f5f5f7]">{categoryNameMap[key] || key}</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold font-[family-name:var(--font-geist-mono)] tabular-nums" style={{ color }}>
+                          <span className="text-sm font-bold font-mono tabular-nums" style={{ color }}>
                             {score.toFixed(1)}
                           </span>
                           {diff != null && (
-                            <span className={`text-[10px] font-[family-name:var(--font-geist-mono)] tabular-nums ${diff > 0 ? "text-[#10b981]" : diff < 0 ? "text-[#ef4444]" : "text-[#55556a]"}`}>
+                            <span className={`text-[10px] font-mono tabular-nums ${diff > 0 ? "text-[#10b981]" : diff < 0 ? "text-[#ef4444]" : "text-[#55556a]"}`}>
                               {diff > 0 ? "+" : ""}{diff.toFixed(1)}
                             </span>
                           )}
@@ -460,7 +460,7 @@ export function ModelProfileDialog({ modelId, modelName, open, onOpenChange }: M
                           className="h-full rounded-lg relative z-10 flex items-center justify-end pr-2"
                           style={{ background: `linear-gradient(90deg, ${color}44, ${color}aa)` }}
                         >
-                          <span className="text-[9px] font-[family-name:var(--font-geist-mono)] text-white/80">{score.toFixed(0)}%</span>
+                          <span className="text-[9px] font-mono text-white/80">{score.toFixed(0)}%</span>
                         </motion.div>
                       </div>
                       {compareScore != null && (
@@ -495,7 +495,7 @@ export function ModelProfileDialog({ modelId, modelName, open, onOpenChange }: M
                 <div key={key} className="glass-card p-2 flex flex-col items-center text-center">
                   <ScoreGauge score={value as number} size={32} strokeWidth={2.5} />
                   <span className="text-[9px] text-[#8b8b9e] mt-1 leading-tight">{categoryNameMap[key] || key}</span>
-                  <span className="text-xs font-bold font-[family-name:var(--font-geist-mono)] tabular-nums" style={{ color: categoryColorMap[key] || "#8b8b9e" }}>
+                  <span className="text-xs font-bold font-mono tabular-nums" style={{ color: categoryColorMap[key] || "#8b8b9e" }}>
                     {(value as number).toFixed(0)}
                   </span>
                 </div>
@@ -514,9 +514,9 @@ export function ModelProfileDialog({ modelId, modelName, open, onOpenChange }: M
                 {/* Summary row */}
                 <div className="flex items-center gap-4 text-xs text-[#8b8b9e]">
                   <span>{benchmarkDetails.length} benchmarks evaluated</span>
-                  <span>Avg score: <span className="font-[family-name:var(--font-geist-mono)] text-[#f5f5f7]">{(benchmarkDetails.reduce((sum, d) => sum + d.score, 0) / benchmarkDetails.length).toFixed(1)}</span></span>
-                  <span>Best: <span className="font-[family-name:var(--font-geist-mono)] text-[#10b981]">{benchmarkDetails[0]?.score.toFixed(1)}</span></span>
-                  <span>Worst: <span className="font-[family-name:var(--font-geist-mono)] text-[#ef4444]">{benchmarkDetails[benchmarkDetails.length - 1]?.score.toFixed(1)}</span></span>
+                  <span>Avg score: <span className="font-mono text-[#f5f5f7]">{(benchmarkDetails.reduce((sum, d) => sum + d.score, 0) / benchmarkDetails.length).toFixed(1)}</span></span>
+                  <span>Best: <span className="font-mono text-[#10b981]">{benchmarkDetails[0]?.score.toFixed(1)}</span></span>
+                  <span>Worst: <span className="font-mono text-[#ef4444]">{benchmarkDetails[benchmarkDetails.length - 1]?.score.toFixed(1)}</span></span>
                 </div>
 
                 {/* Table */}
@@ -544,13 +544,13 @@ export function ModelProfileDialog({ modelId, modelName, open, onOpenChange }: M
                         >
                           <div className="flex-1 min-w-[120px] text-xs font-medium text-[#f5f5f7] truncate">{detail.benchmarkName}</div>
                           <div className="w-20 hidden sm:block text-[10px] text-[#8b8b9e] truncate">{detail.categoryName}</div>
-                          <div className="w-14 text-right text-xs font-bold font-[family-name:var(--font-geist-mono)] tabular-nums" style={{ color: scoreColor }}>
+                          <div className="w-14 text-right text-xs font-bold font-mono tabular-nums" style={{ color: scoreColor }}>
                             {detail.score.toFixed(1)}
                           </div>
-                          <div className="w-16 text-right text-xs text-[#8b8b9e] font-[family-name:var(--font-geist-mono)] tabular-nums hidden sm:block">
+                          <div className="w-16 text-right text-xs text-[#8b8b9e] font-mono tabular-nums hidden sm:block">
                             {detail.accuracy != null ? `${(detail.accuracy * 100).toFixed(0)}%` : "—"}
                           </div>
-                          <div className="w-20 text-right text-xs text-[#8b8b9e] font-[family-name:var(--font-geist-mono)] tabular-nums hidden md:block">
+                          <div className="w-20 text-right text-xs text-[#8b8b9e] font-mono tabular-nums hidden md:block">
                             {detail.latencyMs != null ? `${detail.latencyMs.toFixed(0)}ms` : "—"}
                           </div>
                           <div className="w-8">

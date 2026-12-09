@@ -55,7 +55,7 @@ export function DifferentiatorsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Why IndicBench?
           </motion.h2>
@@ -99,7 +99,7 @@ export function DifferentiatorsSection() {
                 </div>
 
                 {/* Title */}
-                <h3 className="mb-2 text-base font-semibold font-[family-name:var(--font-playfair)] text-[#f5f5f7]">
+                <h3 className="mb-2 text-base font-semibold font-sans text-[#f5f5f7]">
                   {diff.title}
                 </h3>
 

@@ -125,7 +125,7 @@ export function BenchmarkDialog({ slug, open, onOpenChange }: BenchmarkDialogPro
         {data && !isLoading && (
           <>
             <DialogHeader>
-              <DialogTitle className="text-[#f5f5f7] font-[family-name:var(--font-playfair)] text-xl">{data.benchmark.name}</DialogTitle>
+              <DialogTitle className="text-[#f5f5f7] font-sans text-xl">{data.benchmark.name}</DialogTitle>
               <DialogDescription className="text-[#8b8b9e]">
                 {data.benchmark.description} — {data.benchmark.numQuestions} questions •{" "}
                 <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] bg-[rgba(245,158,11,0.1)] text-[#f59e0b] border border-[rgba(245,158,11,0.2)]">
@@ -158,25 +158,25 @@ export function BenchmarkDialog({ slug, open, onOpenChange }: BenchmarkDialogPro
                     key={r.modelId}
                     className={`flex items-center gap-3 px-4 py-2.5 glass-row ${rowClass} hover:bg-[rgba(255,255,255,0.04)] transition-colors`}
                   >
-                    <div className="w-8 text-center text-xs font-[family-name:var(--font-geist-mono)] tabular-nums text-[#8b8b9e]">{r.rank}</div>
+                    <div className="w-8 text-center text-xs font-mono tabular-nums text-[#8b8b9e]">{r.rank}</div>
                     <div className="flex-1 min-w-[120px]">
                       <div className="text-sm font-medium text-[#f5f5f7] mb-0.5">{r.modelName}</div>
                       <ProviderBadge provider={r.provider} />
                     </div>
                     <div className="w-24 flex items-center gap-2">
                       <ScoreGauge score={r.score} size={28} strokeWidth={2} />
-                      <span className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]">{r.score.toFixed(1)}</span>
+                      <span className="text-xs font-mono tabular-nums text-[#f5f5f7]">{r.score.toFixed(1)}</span>
                     </div>
-                    <div className="hidden md:block w-14 text-right text-xs font-[family-name:var(--font-geist-mono)] tabular-nums text-[#8b8b9e]">
+                    <div className="hidden md:block w-14 text-right text-xs font-mono tabular-nums text-[#8b8b9e]">
                       {r.accuracy != null ? r.accuracy.toFixed(1) + "%" : "—"}
                     </div>
-                    <div className="hidden md:block w-14 text-right text-xs font-[family-name:var(--font-geist-mono)] tabular-nums text-[#8b8b9e]">
+                    <div className="hidden md:block w-14 text-right text-xs font-mono tabular-nums text-[#8b8b9e]">
                       {r.f1Score != null ? r.f1Score.toFixed(3) : "—"}
                     </div>
-                    <div className="hidden lg:block w-16 text-right text-xs font-[family-name:var(--font-geist-mono)] tabular-nums text-[#55556a]">
+                    <div className="hidden lg:block w-16 text-right text-xs font-mono tabular-nums text-[#55556a]">
                       {r.latencyMs != null ? `${r.latencyMs.toFixed(0)}ms` : "—"}
                     </div>
-                    <div className="hidden lg:block w-16 text-right text-xs font-[family-name:var(--font-geist-mono)] tabular-nums text-[#55556a]">
+                    <div className="hidden lg:block w-16 text-right text-xs font-mono tabular-nums text-[#55556a]">
                       {r.costUsd != null ? `$${r.costUsd.toFixed(4)}` : "—"}
                     </div>
                   </div>

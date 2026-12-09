@@ -68,7 +68,7 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             About &amp; Methodology
           </motion.h2>
@@ -94,7 +94,7 @@ export function AboutSection() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="mx-auto max-w-3xl mb-12"
         >
-          <h3 className="text-base font-semibold mb-6 font-[family-name:var(--font-playfair)] text-[#f5f5f7] text-center">
+          <h3 className="text-base font-semibold mb-6 font-sans text-[#f5f5f7] text-center">
             Evaluation Methodology
           </h3>
           <div className="relative">
@@ -232,7 +232,7 @@ export function AboutSection() {
               transition={{ duration: 0.5, delay: 0.3 }}
             >
               <div className="glass-card glass-surface-subtle noise-texture p-5 rounded-xl">
-                <h3 className="font-semibold text-sm mb-3 font-[family-name:var(--font-playfair)] text-base text-[#f5f5f7]">FAQ</h3>
+                <h3 className="font-semibold text-sm mb-3 font-sans text-base text-[#f5f5f7]">FAQ</h3>
                 <Accordion type="single" collapsible className="w-full">
                   <AccordionItem value="creation" className="border-b border-[rgba(255,255,255,0.06)]">
                     <AccordionTrigger className="dark-accordion-trigger text-sm font-medium text-[#f5f5f7] hover:no-underline">
@@ -301,7 +301,7 @@ export function AboutSection() {
             className="text-center py-6"
           >
             <span className="inline-flex items-center gap-2 glass-card glass-surface px-5 py-2.5 text-xs font-medium text-[#f59e0b] border-[rgba(245,158,11,0.2)] rounded-full">
-              <span className="w-2 h-2 rounded-full bg-[#f59e0b] glow-saffron-sm" />
+              <span className="w-2 h-2 rounded-full bg-[#f59e0b]" />
               Built for the IndiaAI Mission — at IIT Gandhinagar
             </span>
           </motion.div>

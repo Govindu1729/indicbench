@@ -36,7 +36,7 @@ function CustomTooltip({ active, label, payload }: CustomTooltipProps) {
   return (
     <div className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#111118]/95 backdrop-blur-xl px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
       <div className="text-[10px] uppercase tracking-widest text-[#55556a] mb-2">
-        Month: <span className="font-[family-name:var(--font-geist-mono)] text-[#f5f5f7] normal-case">{label}</span>
+        Month: <span className="font-mono text-[#f5f5f7] normal-case">{label}</span>
       </div>
       <div className="space-y-1.5">
         {sorted.map((entry) => (
@@ -46,7 +46,7 @@ function CustomTooltip({ active, label, payload }: CustomTooltipProps) {
               style={{ background: entry.color, boxShadow: `0 0 6px ${entry.color}66` }}
             />
             <span className="text-[#8b8b9e] flex-1 truncate">{entry.name}</span>
-            <span className="font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]">
+            <span className="font-mono tabular-nums text-[#f5f5f7]">
               {(entry.value ?? 0).toFixed(1)}
             </span>
           </div>
@@ -125,7 +125,7 @@ export function TrendsChart() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Performance Trends
           </motion.h2>

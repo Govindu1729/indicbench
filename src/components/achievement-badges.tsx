@@ -183,7 +183,7 @@ function BadgeCard({
 
         {/* Title */}
         <h4
-          className="text-sm font-semibold mb-1 font-[family-name:var(--font-playfair)]"
+          className="text-sm font-semibold mb-1 font-sans"
           style={{ color: unlocked ? "#f5f5f7" : "#55556a" }}
         >
           {achievement.title}
@@ -282,7 +282,7 @@ export function AchievementBadges() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Achievement Badges
           </motion.h2>

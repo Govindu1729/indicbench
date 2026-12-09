@@ -1,31 +1,33 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 
-// Detailed database connection check
+/**
+ * Database connectivity check.
+ * Returns only safe, non-sensitive status — never raw driver errors or
+ * connection details.
+ */
 export async function GET() {
   try {
-    // Try basic query
     const category = await db.benchmarkCategory.findFirst();
-    
+
     return NextResponse.json({
       status: 'connected',
       database: {
         provider: 'postgresql',
-        connection: 'success'
+        connection: 'success',
       },
       data: {
-        categories: category ? '✅ Found' : '❌ Empty',
-        sample: category ? {
-          id: category.id,
-          slug: category.slug,
-          name: category.name
-        } : null
-      }
+        hasCategories: !!category,
+      },
     });
-  } catch (error) {
-    return NextResponse.json({
-      status: 'failed',
-      error: error instanceof Error ? error.message : 'Unknown error'
-    }, { status: 500 });
+  } catch {
+    // Do not leak internal error details (connection strings, driver errors)
+    return NextResponse.json(
+      {
+        status: 'failed',
+        error: 'Database connection failed. Check DATABASE_URL configuration.',
+      },
+      { status: 500 }
+    );
   }
 }

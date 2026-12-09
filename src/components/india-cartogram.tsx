@@ -106,7 +106,7 @@ export function IndiaCartogram() {
           transition={{ duration: 0.5 }}
           className="text-center mb-8"
         >
-          <h2 className="text-xl sm:text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)] text-shadow-glow-saffron">
+          <h2 className="text-xl sm:text-2xl font-bold md:text-3xl font-sans">
             India AI Landscape
           </h2>
           <p className="text-xs sm:text-sm text-[#8b8b9e] mt-1.5 max-w-xl mx-auto">
@@ -360,7 +360,7 @@ export function IndiaCartogram() {
               { label: "Avg AI Score", value: Math.round(STATES.reduce((s, st) => s + st.aiScore, 0) / STATES.length), color: "#f97316" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
-                <div className="text-lg sm:text-xl font-bold font-[family-name:var(--font-geist-mono)]" style={{ color: stat.color }}>
+                <div className="text-lg sm:text-xl font-bold font-mono" style={{ color: stat.color }}>
                   {stat.value.toLocaleString()}
                 </div>
                 <div className="text-[9px] sm:text-[10px] text-[#55556a] uppercase tracking-wider mt-0.5">

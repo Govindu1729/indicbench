@@ -180,7 +180,7 @@ export function InsightsSection({ statsData, modelsData }: InsightsSectionProps)
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Key Insights
           </motion.h2>
@@ -231,7 +231,7 @@ export function InsightsSection({ statsData, modelsData }: InsightsSectionProps)
                 </div>
 
                 {/* Value */}
-                <div className="text-2xl md:text-3xl font-bold font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7] mb-1">
+                <div className="text-2xl md:text-3xl font-bold font-mono tabular-nums text-[#f5f5f7] mb-1">
                   {insight.isAnimatedNumber ? (
                     <AnimatedCounter
                       target={typeof insight.value === "number" ? insight.value : 0}
@@ -292,7 +292,7 @@ export function InsightsSection({ statsData, modelsData }: InsightsSectionProps)
                             className="flex items-center justify-between text-[11px]"
                           >
                             <span className="text-[#8b8b9e]">{detail.label}</span>
-                            <span className="font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f5f5f7]">{detail.value}</span>
+                            <span className="font-mono tabular-nums text-[#f5f5f7]">{detail.value}</span>
                           </div>
                         ))}
                       </div>

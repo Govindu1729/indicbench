@@ -112,7 +112,7 @@ export function SubmitBenchmark() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-2 text-center text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+          className="mb-2 text-center text-2xl font-bold md:text-3xl font-sans"
         >
           Contribute a Benchmark
         </motion.h2>
@@ -157,7 +157,7 @@ export function SubmitBenchmark() {
                     >
                       <CheckCircle2 className="h-8 w-8 text-[#10b981]" />
                     </motion.div>
-                    <h3 className="text-xl font-semibold font-[family-name:var(--font-playfair)] text-[#f5f5f7] mb-2">
+                    <h3 className="text-xl font-semibold font-sans text-[#f5f5f7] mb-2">
                       Thank you!
                     </h3>
                     <p className="text-sm text-[#8b8b9e] max-w-sm mx-auto mb-6">
@@ -256,7 +256,7 @@ export function SubmitBenchmark() {
                         value={form.numQuestions}
                         onChange={(e) => update("numQuestions", e.target.value)}
                         placeholder="e.g., 200"
-                        className="dark-select-trigger !rounded-xl h-11 font-[family-name:var(--font-geist-mono)] tabular-nums"
+                        className="dark-select-trigger !rounded-xl h-11 font-mono tabular-nums"
                         disabled={submitting}
                       />
                     </div>
@@ -275,7 +275,7 @@ export function SubmitBenchmark() {
                         maxLength={1000}
                         disabled={submitting}
                       />
-                      <div className="text-right text-[10px] text-[#55556a] font-[family-name:var(--font-geist-mono)] tabular-nums">
+                      <div className="text-right text-[10px] text-[#55556a] font-mono tabular-nums">
                         {form.description.length} / 1000
                       </div>
                     </div>
@@ -317,7 +317,7 @@ export function SubmitBenchmark() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#f59e0b] px-6 py-3.5 text-base font-semibold text-[#0a0a0f] transition-all hover:bg-[#fbbf24] disabled:opacity-50 disabled:cursor-not-allowed pulse-glow-saffron"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#f59e0b] px-6 py-3.5 text-base font-semibold text-[#0a0a0f] transition-all hover:bg-[#fbbf24] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submitting ? (
                         <>

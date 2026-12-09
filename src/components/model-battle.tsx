@@ -119,7 +119,7 @@ function VSBadge() {
             }}
           />
         ))}
-        <span className="text-xl md:text-2xl font-black text-[#f5f5f7] font-[family-name:var(--font-geist-mono)] tracking-tight">
+        <span className="text-xl md:text-2xl font-black text-[#f5f5f7] font-mono tracking-tight">
           VS
         </span>
       </motion.div>
@@ -144,7 +144,7 @@ function BattleScoreBar({
   return (
     <div className="flex items-center gap-2">
       {!fromLeft && (
-        <span className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums font-bold w-10 text-right" style={{ color }}>
+        <span className="text-xs font-mono tabular-nums font-bold w-10 text-right" style={{ color }}>
           {score.toFixed(1)}
         </span>
       )}
@@ -163,7 +163,7 @@ function BattleScoreBar({
         />
       </div>
       {fromLeft && (
-        <span className="text-xs font-[family-name:var(--font-geist-mono)] tabular-nums font-bold w-10" style={{ color }}>
+        <span className="text-xs font-mono tabular-nums font-bold w-10" style={{ color }}>
           {score.toFixed(1)}
         </span>
       )}
@@ -243,7 +243,7 @@ export function ModelBattle({ data, isLoading }: ModelBattleProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-2xl font-bold md:text-3xl font-[family-name:var(--font-playfair)]"
+            className="text-2xl font-bold md:text-3xl font-sans"
           >
             Model Battle
           </motion.h2>
@@ -362,7 +362,7 @@ export function ModelBattle({ data, isLoading }: ModelBattleProps) {
                       initial={{ width: 0 }}
                       animate={{ width: "auto" }}
                       transition={{ duration: 0.5, delay: 0.3 }}
-                      className="mt-2 text-3xl font-black font-[family-name:var(--font-geist-mono)] tabular-nums text-[#f59e0b]"
+                      className="mt-2 text-3xl font-black font-mono tabular-nums text-[#f59e0b]"
                     >
                       {(modelA.overallScore ?? 0).toFixed(1)}
                     </motion.div>
@@ -396,7 +396,7 @@ export function ModelBattle({ data, isLoading }: ModelBattleProps) {
                       initial={{ width: 0 }}
                       animate={{ width: "auto" }}
                       transition={{ duration: 0.5, delay: 0.3 }}
-                      className="mt-2 text-3xl font-black font-[family-name:var(--font-geist-mono)] tabular-nums text-[#10b981]"
+                      className="mt-2 text-3xl font-black font-mono tabular-nums text-[#10b981]"
                     >
                       {(modelB.overallScore ?? 0).toFixed(1)}
                     </motion.div>

@@ -138,14 +138,16 @@ export interface EvaluateRequest {
 export interface SampleQuestion {
   question: string;
   expectedAnswer: string;
-  modelAnswer: string;
-  isCorrect: boolean;
+  modelAnswer: string | null;
+  isCorrect: boolean | null;
 }
 
 export interface EvaluateResponse {
+  status?: "unavailable";
+  message?: string;
   results: {
-    score: number;
-    numCorrect: number;
+    score: number | null;
+    numCorrect: number | null;
     numTotal: number;
     sampleQuestions: SampleQuestion[];
     model: string;
