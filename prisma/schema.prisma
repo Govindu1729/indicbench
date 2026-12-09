@@ -66,6 +66,9 @@ model EvaluationResult {
   costUsd      Float?
   numCorrect   Int?
   numTotal     Int?
+  /// Provenance of this result, e.g. "demo-seed-baseline", "capability-estimate-2026-12",
+  /// or "live-eval" once a real runner exists. Never present estimates as measured.
+  source       String?
   evaluatedAt  DateTime   @default(now())
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
