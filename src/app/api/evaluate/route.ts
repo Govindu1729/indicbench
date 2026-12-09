@@ -4,6 +4,7 @@ import { checkRateLimit, getClientIdentifier, rateLimitResponse } from "@/lib/ra
 import sampleQuestions, {
   getQuestionsByCategory,
 } from "@/lib/sample-questions";
+import { runEvaluation, type HarnessQuestion } from "@/lib/evaluation";
 
 interface EvaluateRequestBody {
   model: string;
@@ -12,16 +13,12 @@ interface EvaluateRequestBody {
 }
 
 /**
- * Sample-question evaluation endpoint.
+ * Evaluation endpoint.
  *
- * Live model inference is intentionally disabled: the evaluation harness
- * requires a provider API key and per-request budget controls that are not
- * configured yet. Rather than silently returning fabricated scores, this
- * endpoint validates inputs, returns the real sample questions for the
- * benchmark, and reports a clear "not available" status.
- *
- * When live evaluation lands, replace the `status` branch below with the
- * real inference call and keep this response shape for the UI.
+ * Runs the shared evaluation harness (src/lib/evaluation.ts). When no
+ * inference provider is configured (EVALUATION_PROVIDER env var), the
+ * response reports status "unavailable" with the real sample questions —
+ * never fabricated scores. The UI handles both states.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -83,21 +80,82 @@ export async function POST(request: NextRequest) {
     }
 
     const numToEval = Math.min(sampleSize ?? 5, categoryQuestions.length, 10);
-    const questionsToEval = categoryQuestions.slice(0, numToEval);
+    const questionsToEval: HarnessQuestion[] = categoryQuestions
+      .slice(0, numToEval)
+      .map((q) => ({ question: q.question, expectedAnswer: q.expectedAnswer }));
+
+    // Run the harness (honest: unavailable when no provider configured)
+    const harness = await runEvaluation({
+      modelSlug: aiModel.slug,
+      modelName: aiModel.name,
+      benchmarkName: benchmark.name,
+      questions: questionsToEval,
+    });
+
+    if (harness.status === "unavailable") {
+      return NextResponse.json({
+        status: "unavailable",
+        message: harness.message,
+        results: {
+          score: null,
+          numCorrect: null,
+          numTotal: harness.numTotal,
+          sampleQuestions: questionsToEval.map((q) => ({
+            question: q.question,
+            expectedAnswer: q.expectedAnswer,
+            modelAnswer: null,
+            isCorrect: null,
+          })),
+          model: aiModel.name,
+          modelSlug: aiModel.slug,
+          benchmark: benchmark.name,
+          benchmarkSlug: benchmark.slug,
+          category: benchmark.category.name,
+          categorySlug: benchmark.category.slug,
+        },
+      });
+    }
+
+    // Completed run — persist the result and return it
+    const score =
+      harness.numCorrect != null && harness.numTotal
+        ? Math.round((harness.numCorrect / harness.numTotal) * 10000) / 100
+        : null;
+
+    await db.evaluationResult.upsert({
+      where: {
+        modelId_benchmarkId: {
+          modelId: aiModel.id,
+          benchmarkId: benchmark.id,
+        },
+      },
+      create: {
+        modelId: aiModel.id,
+        benchmarkId: benchmark.id,
+        score: score ?? 0,
+        numCorrect: harness.numCorrect,
+        numTotal: harness.numTotal,
+        evaluatedAt: new Date(),
+      },
+      update: {
+        score: score ?? 0,
+        numCorrect: harness.numCorrect,
+        numTotal: harness.numTotal,
+        evaluatedAt: new Date(),
+      },
+    });
 
     return NextResponse.json({
-      status: "unavailable",
-      message:
-        "Live model evaluation is not yet available. The evaluation harness requires a configured inference provider. Sample questions for this benchmark are shown below — full scored runs will appear here once evaluation is enabled.",
+      status: "completed",
       results: {
-        score: null,
-        numCorrect: null,
-        numTotal: questionsToEval.length,
-        sampleQuestions: questionsToEval.map((q) => ({
-          question: q.question,
-          expectedAnswer: q.expectedAnswer,
-          modelAnswer: null,
-          isCorrect: null,
+        score,
+        numCorrect: harness.numCorrect,
+        numTotal: harness.numTotal,
+        sampleQuestions: harness.graded.map((g) => ({
+          question: g.question,
+          expectedAnswer: g.expectedAnswer,
+          modelAnswer: g.modelAnswer,
+          isCorrect: g.isCorrect,
         })),
         model: aiModel.name,
         modelSlug: aiModel.slug,

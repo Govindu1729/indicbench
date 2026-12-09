@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchBenchModels, fetchCurrentRankings, fetchBenchmarks, checkUsage } from '@/lib/benchlm';
+import { checkAdminAuth, adminAuthResponse } from '@/lib/admin-auth';
 
-// Sync BenchLM data to local database
+// Sync BenchLM data (maintenance endpoint, admin-gated)
 export async function POST(request: NextRequest) {
   try {
+    const auth = checkAdminAuth(request);
+    if (!auth.authorized) return adminAuthResponse(auth.status, auth.error);
+
     const { type } = await request.json();
 
     switch (type) {

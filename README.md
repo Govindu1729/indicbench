@@ -65,6 +65,7 @@ The app runs on `localhost:3000`. Database setup details are in [docs](docs/).
 
 ## Docs
 
+- [OpenAPI spec](docs/openapi.yaml) — full HTTP API reference (import into Postman/Swagger UI)
 - [BenchLM integration](docs/BENCHLM-INTEGRATION.md) — syncing external evaluation data
 - [Database schema](docs/db/) — Prisma models and relationships
 

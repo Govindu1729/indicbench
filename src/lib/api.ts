@@ -27,6 +27,8 @@ export interface Benchmark {
   category?: Category;
   numQuestions: number;
   difficulty: string;
+  /** ISO timestamp when the benchmark was added (from the API). */
+  createdAt?: string;
   modelRankings?: ModelRanking[];
 }
 
@@ -85,8 +87,48 @@ export interface EvaluationResult {
   costUsd: number | null;
   numCorrect: number | null;
   numTotal: number | null;
+  /** ISO timestamp when this evaluation was recorded. */
+  evaluatedAt?: string;
   model: AIModel;
   benchmark: Benchmark & { category: Category };
+}
+
+/* ===== Pagination (API responses) ===== */
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+/* ===== Community votes / Elo ===== */
+
+export interface VoteRequest {
+  winnerId: string;
+  loserId: string;
+}
+
+export interface VoteResponse {
+  success: boolean;
+}
+
+export interface EloEntry {
+  rank: number;
+  modelId: string;
+  name: string;
+  slug: string;
+  provider: string;
+  rating: number;
+  wins: number;
+  losses: number;
+}
+
+export interface EloResponse {
+  status: "available" | "no-votes";
+  message?: string;
+  totalVotes: number;
+  models: EloEntry[];
 }
 
 export interface StatsResponse {
@@ -239,14 +281,33 @@ export interface TrendModel {
   name: string;
   slug: string;
   color: string;
-  scores: number[];
+  /** Per-timepoint average score; null when the model has no results that month. */
+  scores: (number | null)[];
 }
 
 export interface TrendsResponse {
+  status: "available" | "insufficient-data";
+  message?: string;
   timepoints: string[];
   models: TrendModel[];
 }
 
 export async function fetchTrends(): Promise<TrendsResponse> {
   return fetchJson<TrendsResponse>("/api/trends");
+}
+
+/* ===== Community votes / Elo ===== */
+
+export async function castVote(
+  winnerId: string,
+  loserId: string
+): Promise<VoteResponse> {
+  return fetchJson<VoteResponse>("/api/votes", {
+    method: "POST",
+    body: JSON.stringify({ winnerId, loserId }),
+  });
+}
+
+export async function fetchElo(): Promise<EloResponse> {
+  return fetchJson<EloResponse>("/api/elo");
 }

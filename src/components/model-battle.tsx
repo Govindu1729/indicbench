@@ -10,8 +10,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { Swords, Trophy, RotateCcw, Sparkles } from "lucide-react";
-import type { ModelsResponse } from "@/lib/api";
+import { Swords, Trophy, RotateCcw, Sparkles, ThumbsUp } from "lucide-react";
+import { toast } from "sonner";
+import { castVote, type ModelsResponse } from "@/lib/api";
 import { SectionNumber } from "@/components/section-number";
 import { ScoreGauge, ProviderBadge } from "@/components/shared-ui";
 
@@ -219,6 +220,31 @@ export function ModelBattle({ data, isLoading }: ModelBattleProps) {
     if (particlesTimeout.current) clearTimeout(particlesTimeout.current);
     particlesTimeout.current = setTimeout(() => setShowParticles(false), 2500);
   }, []);
+
+  // Community vote (feeds the Elo ranking). One vote per pair per day,
+  // enforced server-side by IP hash.
+  const [voting, setVoting] = useState<"A" | "B" | null>(null);
+  const handleVote = useCallback(
+    async (side: "A" | "B") => {
+      if (!modelA || !modelB || voting) return;
+      setVoting(side);
+      try {
+        const winnerId = side === "A" ? modelA.id : modelB.id;
+        const loserId = side === "A" ? modelB.id : modelA.id;
+        await castVote(winnerId, loserId);
+        toast.success(
+          `Vote recorded: ${side === "A" ? modelA.name : modelB.name} wins this matchup`
+        );
+      } catch (err: unknown) {
+        toast.error(
+          err instanceof Error ? err.message : "Could not record vote"
+        );
+      } finally {
+        setVoting(null);
+      }
+    },
+    [modelA, modelB, voting]
+  );
 
   if (isLoading) {
     return (
@@ -435,6 +461,36 @@ export function ModelBattle({ data, isLoading }: ModelBattleProps) {
                   </motion.div>
                 )}
               </AnimatePresence>
+
+              {/* Community vote */}
+              <div className="mt-6 text-center">
+                <p className="text-[11px] text-[#55556a] mb-3">
+                  Disagree with the benchmark scores? Cast a community vote —
+                  it feeds the Elo ranking (one vote per matchup per day).
+                </p>
+                <div className="flex items-center justify-center gap-3">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={!modelA || voting !== null}
+                    onClick={() => handleVote("A")}
+                    className="!rounded-xl border-[rgba(245,158,11,0.3)] text-[#f59e0b] hover:bg-[rgba(245,158,11,0.08)] disabled:opacity-40"
+                  >
+                    <ThumbsUp className="h-3.5 w-3.5 mr-1.5" />
+                    {voting === "A" ? "Voting..." : modelA ? `Vote ${modelA.name}` : "Vote A"}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={!modelB || voting !== null}
+                    onClick={() => handleVote("B")}
+                    className="!rounded-xl border-[rgba(16,185,129,0.3)] text-[#10b981] hover:bg-[rgba(16,185,129,0.08)] disabled:opacity-40"
+                  >
+                    <ThumbsUp className="h-3.5 w-3.5 mr-1.5" />
+                    {voting === "B" ? "Voting..." : modelB ? `Vote ${modelB.name}` : "Vote B"}
+                  </Button>
+                </div>
+              </div>
             </div>
 
             {/* Category-by-Category Breakdown */}

@@ -29,19 +29,8 @@ function MiniFeedGauge({ score, size = 20 }: { score: number; size?: number }) {
 
 /* Provider badge (mini) */
 function MiniProviderBadge({ provider }: { provider: string }) {
-  const colorMap: Record<string, string> = {
-    OpenAI: "#34d399",
-    Anthropic: "#fb923c",
-    Google: "#60a5fa",
-    Meta: "#a78bfa",
-    Mistral: "#f472b6",
-  };
-  const color = colorMap[provider] || "#8b8b9e";
   return (
-    <span
-      className="inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-medium"
-      style={{ backgroundColor: `${color}15`, color, border: `1px solid ${color}30` }}
-    >
+    <span className="inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-medium bg-[rgba(255,255,255,0.05)] text-[#8b8b9e] border border-[rgba(255,255,255,0.08)]">
       {provider}
     </span>
   );
@@ -59,19 +48,24 @@ function MiniCategoryBadge({ name, color }: { name: string; color: string }) {
   );
 }
 
-/* Relative time formatter */
-const RELATIVE_TIMES = [
-  "2 min ago",
-  "5 min ago",
-  "8 min ago",
-  "12 min ago",
-  "15 min ago",
-  "18 min ago",
-  "22 min ago",
-  "28 min ago",
-  "35 min ago",
-  "42 min ago",
-];
+/* Real relative-time formatting from actual evaluation timestamps */
+function formatRelativeTime(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const then = new Date(iso).getTime();
+  if (!Number.isFinite(then)) return "—";
+  const diffMs = Date.now() - then;
+  if (diffMs < 0) return "just now";
+  const minutes = Math.floor(diffMs / 60_000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days}d ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months}mo ago`;
+  return `${Math.floor(months / 12)}y ago`;
+}
 
 interface FeedEntry {
   id: string;
@@ -86,47 +80,41 @@ interface FeedEntry {
   isRecent: boolean;
 }
 
+/**
+ * Feed entries built strictly from real recorded evaluation results
+ * (leaderboardData.results), sorted newest-first. No synthetic scores,
+ * no fabricated timestamps — this was audited and corrected on 2026-12-09.
+ */
 function generateFeedEntries(
-  leaderboardData: LeaderboardResponse | null,
-  benchmarksData: BenchmarksResponse | null
+  leaderboardData: LeaderboardResponse | null
 ): FeedEntry[] {
-  const entries: FeedEntry[] = [];
-  if (!leaderboardData?.overallRanking || !benchmarksData?.categories) return entries;
+  const results = leaderboardData?.results ?? [];
+  if (results.length === 0) return [];
 
-  const models = leaderboardData.overallRanking;
-  const categories = benchmarksData.categories;
+  const sorted = [...results].sort((a, b) => {
+    const ta = a.evaluatedAt ? new Date(a.evaluatedAt).getTime() : 0;
+    const tb = b.evaluatedAt ? new Date(b.evaluatedAt).getTime() : 0;
+    return tb - ta;
+  });
 
-  // Generate 10 entries by combining models with random benchmarks
-  for (let i = 0; i < 10; i++) {
-    const model = models[i % models.length];
-    const cat = categories[i % categories.length];
-    const bmList = cat.benchmarks;
-    if (!bmList || bmList.length === 0) continue;
-    const benchmark = bmList[i % bmList.length];
-    const ranking = benchmark.modelRankings?.find((r) => r.modelId === model.model.id);
-    const score = ranking?.score ?? (60 + Math.random() * 30);
-
-    entries.push({
-      id: `feed-${i}`,
-      modelName: model.model.name,
-      provider: model.model.provider,
-      benchmarkName: benchmark.name,
-      benchmarkSlug: benchmark.slug,
-      categoryName: cat.name,
-      categoryColor: cat.color,
-      score: Math.round(score * 10) / 10,
-      relativeTime: RELATIVE_TIMES[i] ?? `${40 + i} min ago`,
-      isRecent: i < 5,
-    });
-  }
-
-  return entries;
+  return sorted.slice(0, 10).map((r, i) => ({
+    id: r.id,
+    modelName: r.model.name,
+    provider: r.model.provider,
+    benchmarkName: r.benchmark.name,
+    benchmarkSlug: r.benchmark.slug,
+    categoryName: r.benchmark.category.name,
+    categoryColor: r.benchmark.category.color,
+    score: r.score,
+    relativeTime: formatRelativeTime(r.evaluatedAt),
+    isRecent: i < 3,
+  }));
 }
 
 export function RecentEvaluations({ leaderboardData, benchmarksData, isLoading }: RecentEvaluationsProps) {
   const feedEntries = useMemo(
-    () => generateFeedEntries(leaderboardData, benchmarksData),
-    [leaderboardData, benchmarksData]
+    () => generateFeedEntries(leaderboardData),
+    [leaderboardData]
   );
 
   const handleViewDetails = useCallback((benchmarkSlug: string) => {
@@ -158,18 +146,13 @@ export function RecentEvaluations({ leaderboardData, benchmarksData, isLoading }
       <div className="absolute inset-0 mesh-gradient-section" />
 
       <div className="container mx-auto px-4 relative z-10">
-        {/* Section header with LIVE badge */}
+        {/* Section header */}
         <div className="text-center mb-10">
           <div className="relative flex items-center justify-center gap-3 mb-2">
             <SectionNumber number="08" />
             <h2 className="text-2xl font-bold md:text-3xl font-sans">
               Recent Evaluations
             </h2>
-            {/* LIVE indicator badge */}
-            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-[rgba(239,68,68,0.1)] text-[#ef4444] border border-[rgba(239,68,68,0.2)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444] animate-pulse" />
-              Live
-            </span>
           </div>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -178,7 +161,7 @@ export function RecentEvaluations({ leaderboardData, benchmarksData, isLoading }
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-[#8b8b9e]"
           >
-            Live evaluation feed from the community
+            Latest recorded evaluation results, newest first
           </motion.p>
         </div>
 
@@ -236,8 +219,8 @@ export function RecentEvaluations({ leaderboardData, benchmarksData, isLoading }
                     </span>
                   </div>
 
-                  {/* Relative time */}
-                  <span className="text-[10px] text-[#55556a] shrink-0 tabular-nums font-mono">
+                  {/* Relative time (real) */}
+                  <span className="text-[10px] text-[#55556a] shrink-0 tabular-nums font-mono w-16 text-right">
                     {entry.relativeTime}
                   </span>
 

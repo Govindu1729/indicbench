@@ -1,0 +1,35 @@
+name: Weekly Re-evaluation
+
+on:
+  schedule:
+    # Mondays 02:00 UTC (07:30 IST)
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+jobs:
+  reeval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Run weekly re-evaluation
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # EVALUATION_PROVIDER is intentionally NOT wired yet: the runner in
+          # src/lib/evaluation.ts is not implemented. The script skips cleanly
+          # (no scores fabricated) until a provider is configured AND its
+          # runner is implemented. Add the secret + env below once ready.
+          # EVALUATION_PROVIDER: ${{ secrets.EVALUATION_PROVIDER }}
+          # OPENAI_API_KEY: *** secrets.OPENAI_API_KEY }}
+        run: npx tsx scripts/weekly-reeval.ts

@@ -88,14 +88,16 @@ export function TrendsChart() {
   });
 
   // Build chart data: array of { month: "Mar", "Claude Opus 4": 78.0, ... }
+  // Nulls (months with no recorded results) stay null so the line shows a
+  // gap instead of a fake zero.
   const chartData = useMemo(() => {
     if (!data) return [];
     const timepoints = data.timepoints;
     const models: TrendModel[] = data.models;
     return timepoints.map((tp, i) => {
-      const row: Record<string, string | number> = { month: tp };
+      const row: Record<string, string | number | null> = { month: tp };
       for (const m of models) {
-        row[m.name] = m.scores[i] ?? 0;
+        row[m.name] = m.scores[i] ?? null;
       }
       return row;
     });
@@ -137,9 +139,29 @@ export function TrendsChart() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mb-8 text-center text-[#8b8b9e]"
         >
-          How top models evolved over the last 6 months
+          {data?.status === "available"
+            ? "How top models evolved, computed from recorded evaluations"
+            : "Computed from recorded evaluation history"}
         </motion.p>
 
+        {/* Honest empty state: no real evaluation history spans 2+ months yet */}
+        {data?.status === "insufficient-data" && (
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mx-auto max-w-2xl"
+          >
+            <div className="glass-card p-8 text-center">
+              <p className="text-sm text-[#8b8b9e] leading-relaxed">
+                {data.message ??
+                  "Not enough evaluation history yet. Trend curves will appear once results are recorded across multiple months."}
+              </p>
+            </div>
+          </motion.div>
+        )}
+
+        {data?.status === "available" && (
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -219,6 +241,7 @@ export function TrendsChart() {
             </div>
           </div>
         </motion.div>
+        )}
       </div>
     </section>
   );

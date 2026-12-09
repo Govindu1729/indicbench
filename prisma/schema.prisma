@@ -18,6 +18,8 @@ model BenchmarkCategory {
   benchmarks  Benchmark[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
+
+  @@index([order])
 }
 
 model Benchmark {
@@ -32,6 +34,9 @@ model Benchmark {
   results     EvaluationResult[]
   createdAt   DateTime            @default(now())
   updatedAt   DateTime            @updatedAt
+
+  @@index([categoryId])
+  @@index([difficulty])
 }
 
 model AIModel {
@@ -44,6 +49,8 @@ model AIModel {
   results     EvaluationResult[]
   createdAt   DateTime           @default(now())
   updatedAt   DateTime           @updatedAt
+
+  @@index([provider])
 }
 
 model EvaluationResult {
@@ -64,6 +71,9 @@ model EvaluationResult {
   updatedAt    DateTime   @updatedAt
 
   @@unique([modelId, benchmarkId])
+  @@index([benchmarkId])
+  @@index([score])
+  @@index([evaluatedAt])
 }
 
 model EvaluationRun {
@@ -78,6 +88,24 @@ model EvaluationRun {
   completedAt DateTime?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+/// Head-to-head community votes used for Elo-style rankings (LMSys Chatbot Arena model).
+model ModelVote {
+  id        String   @id @default(cuid())
+  winnerId  String
+  loserId   String
+  /// SHA-256 hash of the voter IP (never the raw IP) for deduplication.
+  voterHash String
+  createdAt DateTime @default(now())
+
+  @@index([winnerId])
+  @@index([loserId])
+  @@index([voterHash, winnerId, loserId])
+  @@index([createdAt])
 }
 
 model BenchmarkSubmission {
@@ -93,4 +121,6 @@ model BenchmarkSubmission {
   status          String   @default("pending")
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  @@index([status])
 }

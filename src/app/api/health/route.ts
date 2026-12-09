@@ -1,24 +1,16 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
-// Simple health check to verify environment variables
-export async function GET(request: NextRequest) {
-  const hasDbUrl = !!process.env.DATABASE_URL;
-  const hasApiKey = !!process.env.BENCHLM_API_KEY;
-  const hasApiUrl = !!process.env.BENCHLM_API_URL;
-
+/**
+ * Minimal health check.
+ *
+ * Deliberately returns only a liveness signal — no environment variable
+ * presence, no platform details. Database connectivity is checked at
+ * /api/db-check (which is itself sanitized). Audited 2026-12-09: the
+ * previous version leaked env-var presence status.
+ */
+export async function GET() {
   return NextResponse.json({
     status: 'ok',
     timestamp: new Date().toISOString(),
-    environment: {
-      NODE_ENV: process.env.NODE_ENV || 'development',
-      hasDatabaseUrl: hasDbUrl ? '✅' : '❌',
-      hasApiKey: hasApiKey ? '✅' : '❌',
-      hasApiUrl: hasApiUrl ? '✅' : '❌',
-    },
-    vercel: {
-      platform: process.env.VERCEL || 'unknown',
-      projectUrl: process.env.VERCEL_URL || 'local',
-      productionUrl: process.env.NEXT_PUBLIC_VERCEL_URL || 'local',
-    }
   });
 }

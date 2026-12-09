@@ -2,10 +2,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { fetchCurrentRankings, fetchBenchModels } from '@/lib/benchlm';
 import { checkRateLimit, getClientIdentifier, rateLimitResponse } from '@/lib/rate-limit';
+import { checkAdminAuth, adminAuthResponse } from '@/lib/admin-auth';
 
-// Import BenchLM rankings and models into local database
+// Import BenchLM rankings and models into local database.
+// Maintenance endpoint: requires admin auth when ADMIN_API_TOKEN is set,
+// and is rejected outright in production when the token is not configured.
 export async function POST(request: NextRequest) {
   try {
+    const auth = checkAdminAuth(request);
+    if (!auth.authorized) return adminAuthResponse(auth.status, auth.error);
+
     // Rate limit: 2 imports per hour per client (this hits an external API)
     const rate = checkRateLimit(`benchlm-import:${getClientIdentifier(request)}`, {
       limit: 2,

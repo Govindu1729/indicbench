@@ -25,7 +25,10 @@ interface BenchmarkTimelineProps {
   isLoading: boolean;
 }
 
-/* ===== Mock timeline dates based on benchmark data ===== */
+/* ===== Timeline entries from REAL benchmark createdAt dates =====
+   Audited 2026-12-09: previously used a hardcoded Jan-2025 anchor with
+   staggered offsets (fabricated dates). Now uses the actual createdAt
+   timestamp from the API; benchmarks without a date are omitted. */
 function generateTimelineEntries(data: BenchmarksResponse | null) {
   if (!data) return [];
 
@@ -41,8 +44,6 @@ function generateTimelineEntries(data: BenchmarksResponse | null) {
     avgScore: number;
   }[] = [];
 
-  const baseDate = new Date(2025, 0, 15); // Jan 15, 2025
-
   for (const cat of data.categories) {
     for (let i = 0; i < cat.benchmarks.length; i++) {
       const bm = cat.benchmarks[i];
@@ -53,10 +54,10 @@ function generateTimelineEntries(data: BenchmarksResponse | null) {
             bm.modelRankings.length
           : 0;
 
-      // Stagger dates so they appear across the timeline
-      const dayOffset = i * 3 + cat.order * 7;
-      const entryDate = new Date(baseDate);
-      entryDate.setDate(entryDate.getDate() + dayOffset);
+      // Real creation date from the API; skip if missing/invalid
+      if (!bm.createdAt) continue;
+      const entryDate = new Date(bm.createdAt);
+      if (!Number.isFinite(entryDate.getTime())) continue;
 
       entries.push({
         id: bm.id,
@@ -72,7 +73,7 @@ function generateTimelineEntries(data: BenchmarksResponse | null) {
     }
   }
 
-  // Sort by date descending
+  // Sort by real creation date, newest first
   entries.sort((a, b) => b.date.getTime() - a.date.getTime());
   return entries;
 }
@@ -159,7 +160,7 @@ export function BenchmarkTimeline({
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mb-6 text-center text-[#8b8b9e]"
         >
-          Track when benchmarks were added and evaluated over time
+          When each benchmark was added, using real creation dates
         </motion.p>
 
         {/* Category Filter */}
