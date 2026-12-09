@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![Bun](https://img.shields.io/badge/runtime-Bun-white?style=flat-square&logo=bun)](https://bun.sh)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](#contributing)
 
 </div>
 
@@ -70,7 +70,7 @@ The app runs on `localhost:3000`. Database setup details are in [docs](docs/).
 
 ## Contributing
 
-The benchmarks are only as good as the people who stress-test them. If you spot a flawed question, a missing domain, or a model that scored unfairly — open an issue or a PR. See the contributing guide to get started.
+The benchmarks are only as good as the people who stress-test them. If you spot a flawed question, a missing domain, or a model that scored unfairly — [open an issue](https://github.com/Govindu1729/indicbench/issues). PRs welcome; keep questions grounded in real Indian context and cite sources.
 
 ## License
 
