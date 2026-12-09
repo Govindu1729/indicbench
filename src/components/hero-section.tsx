@@ -72,8 +72,8 @@ export function HeroSection({ stats }: HeroSectionProps) {
         >
           {[
             { value: stats?.benchmarks ?? 17, label: "Benchmarks", gauge: 85 },
-            { value: stats?.models ?? 25, label: "AI Models", gauge: 70 },
-            { value: stats?.evaluations ?? 419, label: "Evaluations", gauge: 92 },
+            { value: stats?.models ?? 23, label: "AI Models", gauge: 70 },
+            { value: stats?.evaluations ?? 391, label: "Evaluations", gauge: 92 },
             { value: stats?.questions ?? 3500, label: "Questions", gauge: 78 },
           ].map((stat) => (
             <div
@@ -130,7 +130,7 @@ export function HeroSection({ stats }: HeroSectionProps) {
             {[
               { icon: Zap, value: totalBenchmarks, label: "Domain Benchmarks", color: "#f59e0b" },
               { icon: Globe, value: 5, label: "Indian Languages", color: "#10b981" },
-              { icon: BarChart3, value: stats?.evaluations ?? 419, label: "Eval Runs", color: "#a78bfa" },
+              { icon: BarChart3, value: stats?.evaluations ?? 391, label: "Eval Runs", color: "#a78bfa" },
               { icon: Target, value: 86, label: "Avg Top Score", color: "#f97316", suffix: "%" },
             ].map((item, idx) => {
               const Icon = item.icon;
