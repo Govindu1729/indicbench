@@ -233,7 +233,7 @@ export function BenchmarkDialog({ slug, open, onOpenChange }: BenchmarkDialogPro
                     />
                     <ZAxis range={[60, 200]} />
                     <Tooltip
-                      formatter={(value: number, name: string) => [
+                      formatter={(value: number, name: "score" | "cost") => [
                         name === "score" ? value.toFixed(1) : `$${value.toFixed(3)}`,
                         name === "score" ? "Score" : "Cost/1K",
                       ]}

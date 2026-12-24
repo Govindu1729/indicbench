@@ -129,7 +129,7 @@ export function DifficultyAnalysis({ benchmarksData, isLoading }: DifficultyAnal
           </span>
         </motion.div>
         <div className="relative mb-2 text-center">
-          <SectionNumber number="11" />
+          <SectionNumber number="17" />
           <motion.h2
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}

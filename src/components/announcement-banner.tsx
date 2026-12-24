@@ -4,9 +4,9 @@ import { useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
-const BANNER_KEY = "indicbench-announcement-dismissed-v2";
+const BANNER_KEY = "indicbench-announcement-dismissed-v3";
 const BANNER_TEXT =
-  "IndicBench v2.0 — Now with 17 benchmarks across 5 critical Indian domains. Built for the IndiaAI Mission.";
+  "IndicBench v2.1 — 17 benchmarks across 5 Indian domains, with live model evaluation and public API keys.";
 
 export function AnnouncementBanner() {
   const [locallyDismissed, setLocallyDismissed] = useState(false);
@@ -38,28 +38,17 @@ export function AnnouncementBanner() {
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="relative z-[60] w-full"
         >
-          {/* Indian flag gradient top border */}
-          <div className="h-[2px] w-full bg-gradient-to-r from-[#f59e0b] via-white to-[#10b981]" />
+          {/* Thin saffron-to-green accent line — restrained, no shimmer */}
+          <div className="h-[2px] w-full bg-gradient-to-r from-[#f59e0b] via-[#f5f5f7]/60 to-[#10b981]" />
 
-          <div className="relative flex items-center justify-center h-8 overflow-hidden text-sm font-medium text-white bg-gradient-to-r from-[#f59e0b]/90 via-[#d97706]/90 to-[#10b981]/90 backdrop-blur-sm">
-            {/* Subtle shimmer overlay */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-[shimmer_3s_infinite]" />
-            </div>
-
-            {/* Marquee text */}
-            <div className="flex items-center gap-3 overflow-hidden whitespace-nowrap">
-              <span className="relative z-10 marquee-text inline-flex items-center gap-6">
-                <span>🚀 {BANNER_TEXT}</span>
-                <span className="text-white/40">•</span>
-                <span>🚀 {BANNER_TEXT}</span>
-                <span className="text-white/40">•</span>
-              </span>
-            </div>
-
+          <div className="relative flex items-center justify-center gap-3 h-9 px-4 text-[13px] font-medium text-[#f5f5f7] bg-[rgba(17,17,24,0.9)] backdrop-blur-sm">
+            <span className="hidden sm:inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#f59e0b] bg-[rgba(245,158,11,0.1)] border border-[rgba(245,158,11,0.25)]">
+              v2.1
+            </span>
+            <span className="truncate">{BANNER_TEXT}</span>
             <button
               onClick={handleDismiss}
-              className="relative z-10 ml-2 inline-flex items-center justify-center h-5 w-5 rounded-full bg-white/20 hover:bg-white/30 transition-colors shrink-0"
+              className="ml-1 inline-flex items-center justify-center h-5 w-5 rounded-full text-[#8b8b9e] hover:text-[#f5f5f7] hover:bg-[rgba(255,255,255,0.08)] transition-colors shrink-0"
               aria-label="Dismiss announcement"
             >
               <X className="h-3 w-3" />

@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { checkReadRateLimit } from "@/lib/api-gate";
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
+    // Optional API-key tier; anonymous clients keep a lower limit
+    const gate = await checkReadRateLimit(request, "benchmarks-detail");
+    if (!gate.allowed) return gate.response!;
+
     const { slug } = await params;
 
     // Find the benchmark by slug

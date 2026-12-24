@@ -452,6 +452,87 @@ paths:
                   totalVotes: { type: integer }
                   models: { type: array, items: { type: object } }
 
+  /api/keys:
+    get:
+      tags: [public]
+      summary: List API keys (masked)
+      description: Lists API keys created from this client. Only masked key identifiers are returned; plaintext keys are never stored or recoverable.
+      operationId: listApiKeys
+      responses:
+        "200":
+          description: Key list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  keys:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        name: { type: string }
+                        key: { type: string, description: "Masked identifier, e.g. ibk_a1b2…x9y8" }
+                        lastUsedAt: { type: string, format: date-time, nullable: true }
+                        createdAt: { type: string, format: date-time }
+                        revokedAt: { type: string, format: date-time, nullable: true }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+    post:
+      tags: [public]
+      summary: Create an API key
+      description: |
+        Creates a new API key for programmatic access. The plaintext key is
+        returned exactly once and stored only as a SHA-256 hash. Rate limited
+        to 5 creations per day per client.
+      operationId: createApiKey
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string, description: "Label for the key (max 60 chars)" }
+      responses:
+        "201":
+          description: Key created (plaintext shown once)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string }
+                  name: { type: string }
+                  key: { type: string, description: "Plaintext key — store it now, it cannot be shown again" }
+                  warning: { type: string }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+    delete:
+      tags: [public]
+      summary: Revoke an API key
+      description: Revokes a key. Requires the plaintext key in the request body.
+      operationId: revokeApiKey
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [key]
+              properties:
+                key: { type: string, description: "Plaintext key to revoke" }
+      responses:
+        "200":
+          description: Key revoked
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
   /api/submit-benchmark:
     post:
       tags: [community]
@@ -600,6 +681,13 @@ components:
       type: apiKey
       in: header
       name: x-admin-token
+    ApiKeyAuth:
+      type: http
+      scheme: bearer
+      description: |
+        Public API key (ibk_...) created via /api/keys. Read endpoints accept
+        it optionally: valid keys get a higher rate-limit tier; anonymous
+        requests still work at a lower tier.
 
   schemas:
     Error:

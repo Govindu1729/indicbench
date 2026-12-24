@@ -49,8 +49,8 @@ import { BackToTop } from "@/components/back-to-top";
 import { EvaluationHistory } from "@/components/evaluation-history";
 import { ModelBattle } from "@/components/model-battle";
 import { CategoryDeepDive } from "@/components/category-deep-dive";
-import { AchievementBadges } from "@/components/achievement-badges";
 import { DomainRadar } from "@/components/domain-radar";
+import { LimitationsSection } from "@/components/limitations-section";
 import { CostAnalysis } from "@/components/cost-analysis";
 import { LeaderboardSnapshot } from "@/components/leaderboard-snapshot";
 import { DifficultyAnalysis } from "@/components/difficulty-analysis";
@@ -206,6 +206,14 @@ function IndicBenchApp({ initialData }: { initialData: InitialPageData }) {
     [statsData?.categories, leaderboardData?.categories]
   );
 
+  // Highest overall score across the live catalog — replaces the old hardcoded
+  // "86% avg top score" claim with a number computed from real results.
+  const topScore = useMemo(() => {
+    const ranking = leaderboardData?.overallRanking ?? [];
+    if (ranking.length === 0) return null;
+    return Math.round(Math.max(...ranking.map((entry) => entry.overallScore)) * 10) / 10;
+  }, [leaderboardData]);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#0a0a0f]">
       {/* Announcement Banner */}
@@ -299,7 +307,7 @@ function IndicBenchApp({ initialData }: { initialData: InitialPageData }) {
               transition={{ duration: 0.3 }}
             >
               {/* Compact Hero */}
-              <HeroSection stats={statsData?.totals ?? null} />
+              <HeroSection stats={statsData?.totals ?? null} topScore={topScore} />
 
               {/* Mission Statement - Topic Driven */}
               <section className="relative py-12 md:py-16">
@@ -733,6 +741,9 @@ function IndicBenchApp({ initialData }: { initialData: InitialPageData }) {
               {/* About / Methodology */}
               <AboutSection />
 
+              {/* Honest Data & Limitations */}
+              <LimitationsSection />
+
               {/* Data Export Center */}
               <div className="mt-6">
                 <DataExportCenter
@@ -741,11 +752,6 @@ function IndicBenchApp({ initialData }: { initialData: InitialPageData }) {
                   modelsData={modelsData ?? null}
                   isLoading={leaderboardLoading || benchmarksLoading || modelsLoading}
                 />
-              </div>
-
-              {/* Achievement Badges */}
-              <div className="mt-6">
-                <AchievementBadges />
               </div>
 
               {/* Contribute a Benchmark */}
@@ -761,7 +767,7 @@ function IndicBenchApp({ initialData }: { initialData: InitialPageData }) {
       <FeedbackWidget />
 
       {/* Footer */}
-      <Footer />
+      <Footer stats={statsData?.totals ?? null} />
     </div>
   );
 }

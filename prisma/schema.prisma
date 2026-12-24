@@ -111,6 +111,19 @@ model ModelVote {
   @@index([createdAt])
 }
 
+/// Public API keys for programmatic access (hashed, shown once at creation).
+model ApiKey {
+  id         String    @id @default(cuid())
+  name       String
+  keyHash    String    @unique
+  prefix     String
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([createdAt])
+}
+
 model BenchmarkSubmission {
   id              String   @id @default(cuid())
   name            String

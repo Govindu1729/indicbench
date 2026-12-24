@@ -135,12 +135,16 @@ export async function POST(request: NextRequest) {
         score: score ?? 0,
         numCorrect: harness.numCorrect,
         numTotal: harness.numTotal,
+        latencyMs: harness.avgLatencyMs ?? null,
+        source: `live-eval:${process.env.EVALUATION_MODEL ?? "unknown"}`,
         evaluatedAt: new Date(),
       },
       update: {
         score: score ?? 0,
         numCorrect: harness.numCorrect,
         numTotal: harness.numTotal,
+        latencyMs: harness.avgLatencyMs ?? null,
+        source: `live-eval:${process.env.EVALUATION_MODEL ?? "unknown"}`,
         evaluatedAt: new Date(),
       },
     });

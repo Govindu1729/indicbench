@@ -17,7 +17,12 @@ interface HeroSectionProps {
  * Compact hero section — no more min-h-[85vh] that causes overflow in split windows.
  * Uses relative positioning and contained animations.
  */
-export function HeroSection({ stats }: HeroSectionProps) {
+interface HeroSectionPropsWithRanking extends HeroSectionProps {
+  /** Highest overall score across models, computed from live data. */
+  topScore?: number | null;
+}
+
+export function HeroSection({ stats, topScore }: HeroSectionPropsWithRanking) {
   const totalBenchmarks = stats?.benchmarks ?? 17;
   // Fallbacks below only render while stats load; keep them in sync with the
   // current catalog (Dec 2026 refresh) to avoid stale numbers flashing.
@@ -91,7 +96,7 @@ export function HeroSection({ stats }: HeroSectionProps) {
           ))}
         </motion.div>
 
-        {/* Institutional Badge */}
+        {/* Institutional attribution — factual only, no adoption claims */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -101,19 +106,22 @@ export function HeroSection({ stats }: HeroSectionProps) {
           <div className="institutional-badge">
             <Shield className="h-3 w-3 text-[#f59e0b]" />
             <span className="text-[9px] sm:text-[10px] font-medium text-[#8b8b9e] tracking-wider uppercase">
-              Trusted by IIT Gandhinagar
+              Built at IIT Gandhinagar
             </span>
           </div>
           <div className="flex items-center justify-center gap-2 text-[9px] sm:text-[10px] text-[#55556a] tracking-wider uppercase">
             <span className="inline-flex items-center gap-1">
               <span className="w-1 h-1 rounded-full bg-[#f59e0b]" />
-              IndiaAI Mission
+              Open source
             </span>
             <span className="text-[#33334a]">·</span>
-            <span className="inline-flex items-center gap-1">
+            <a
+              href="/methodology"
+              className="inline-flex items-center gap-1 hover:text-[#8b8b9e] transition-colors"
+            >
               <span className="w-1 h-1 rounded-full bg-[#10b981]" />
-              NITI Aayog
-            </span>
+              Honest methodology
+            </a>
           </div>
         </motion.div>
       </div>
@@ -131,7 +139,7 @@ export function HeroSection({ stats }: HeroSectionProps) {
               { icon: Zap, value: totalBenchmarks, label: "Domain Benchmarks", color: "#f59e0b" },
               { icon: Globe, value: 5, label: "Indian Languages", color: "#10b981" },
               { icon: BarChart3, value: stats?.evaluations ?? 391, label: "Eval Runs", color: "#a78bfa" },
-              { icon: Target, value: 86, label: "Avg Top Score", color: "#f97316", suffix: "%" },
+              { icon: Target, value: topScore ?? 0, label: "Top Score", color: "#f97316", suffix: "%" },
             ].map((item, idx) => {
               const Icon = item.icon;
               return (

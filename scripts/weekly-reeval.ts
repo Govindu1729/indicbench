@@ -17,13 +17,34 @@
 
 import { PrismaClient } from "@prisma/client";
 import { runEvaluation, type HarnessQuestion } from "../src/lib/evaluation";
-import sampleQuestions from "../src/lib/sample-questions";
+import {
+  getQuestionsByCategory,
+  type SampleQuestion,
+} from "../src/lib/sample-questions";
 
 const db = new PrismaClient();
 
 /** Max samples per run to bound cost. */
 const MAX_SAMPLES_PER_MODEL = 3;
 const QUESTIONS_PER_SAMPLE = 5;
+
+/** Map benchmark category slug -> sample-question category label. */
+const SAMPLE_CATEGORY_BY_SLUG: Record<string, string> = {
+  legal: "Legal",
+  healthcare: "Healthcare",
+  fintech: "Fintech",
+  vernacular: "Vernacular",
+  education: "Education",
+};
+
+/** Questions relevant to a benchmark, falling back to the general pool. */
+function questionsForBenchmark(
+  categorySlug: string
+): SampleQuestion[] {
+  const label = SAMPLE_CATEGORY_BY_SLUG[categorySlug];
+  const specific = label ? getQuestionsByCategory(label) : [];
+  return specific.length > 0 ? specific : getQuestionsByCategory("Legal");
+}
 
 async function main() {
   const provider = process.env.EVALUATION_PROVIDER;
@@ -41,7 +62,10 @@ async function main() {
   }
 
   const models = await db.aIModel.findMany({ orderBy: { name: "asc" } });
-  const benchmarks = await db.benchmark.findMany({ orderBy: { slug: "asc" } });
+  const benchmarks = await db.benchmark.findMany({
+    orderBy: { slug: "asc" },
+    include: { category: true },
+  });
 
   if (models.length === 0 || benchmarks.length === 0) {
     console.log(
@@ -60,7 +84,9 @@ async function main() {
     const targets = benchmarks.slice(0, MAX_SAMPLES_PER_MODEL);
 
     for (const benchmark of targets) {
-      const questions: HarnessQuestion[] = sampleQuestions
+      const questions: HarnessQuestion[] = questionsForBenchmark(
+        benchmark.category.slug
+      )
         .slice(0, QUESTIONS_PER_SAMPLE)
         .map((q) => ({ question: q.question, expectedAnswer: q.expectedAnswer }));
 
@@ -85,23 +111,32 @@ async function main() {
           continue;
         }
 
-        // Completed run — upsert the real score
+        // Completed run — upsert the real score with full provenance
+        const source = `live-eval:${result.providerModel ?? process.env.EVALUATION_MODEL ?? "unknown"}`;
         await db.evaluationResult.upsert({
           where: { modelId_benchmarkId: { modelId: model.id, benchmarkId: benchmark.id } },
           create: {
             modelId: model.id,
             benchmarkId: benchmark.id,
             score: result.score ?? 0,
+            numCorrect: result.numCorrect,
+            numTotal: result.numTotal,
+            latencyMs: result.avgLatencyMs ?? null,
+            source,
             evaluatedAt: new Date(),
           },
           update: {
             score: result.score ?? 0,
+            numCorrect: result.numCorrect,
+            numTotal: result.numTotal,
+            latencyMs: result.avgLatencyMs ?? null,
+            source,
             evaluatedAt: new Date(),
           },
         });
         completed += 1;
         console.log(
-          `[weekly-reeval] COMPLETED ${model.slug}/${benchmark.slug}: score=${result.score}`
+          `[weekly-reeval] COMPLETED ${model.slug}/${benchmark.slug}: score=${result.score} latency=${result.avgLatencyMs}ms source=${source}`
         );
       } catch (error) {
         failed += 1;

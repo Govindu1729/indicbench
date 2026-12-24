@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import {
   Github,
   Mail,
@@ -25,13 +24,6 @@ const TECH_STACK = [
   "Tailwind CSS",
 ];
 
-const STATS = [
-  { icon: Cpu, label: "Models", value: 10, color: "#f59e0b" },
-  { icon: Database, label: "Benchmarks", value: 17, color: "#10b981" },
-  { icon: FileCheck, label: "Evaluations", value: 170, color: "#60a5fa" },
-  { icon: HelpCircle, label: "Questions", value: 4250, color: "#a78bfa" },
-];
-
 const FOOTER_SECTIONS = [
   {
     title: "Platform",
@@ -45,22 +37,22 @@ const FOOTER_SECTIONS = [
   {
     title: "Resources",
     links: [
-      { label: "Methodology", href: "#about" },
-      { label: "API Docs", href: "#" },
-      { label: "Datasets", href: "#" },
-      { label: "Changelog", href: "#" },
+      { label: "Methodology", href: "/methodology" },
+      { label: "API Docs", href: "/docs/openapi.yaml" },
+      { label: "Model Pages", href: "/models/gpt-4o" },
     ],
   },
   {
     title: "Community",
     links: [
-      { label: "GitHub", href: "https://github.com/indicbench" },
+      { label: "GitHub", href: "https://github.com/Govindu1729/indicbench" },
       { label: "Contact", href: "mailto:indicbench@iitgn.ac.in" },
-      { label: "IIT Gandhinagar", href: "#" },
-      { label: "IndiaAI Mission", href: "#" },
+      { label: "IIT Gandhinagar", href: "https://www.iitgn.ac.in" },
     ],
   },
 ];
+
+const GITHUB_URL = "https://github.com/Govindu1729/indicbench";
 
 function CollapsibleSection({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   const [open, setOpen] = useState(false);
@@ -90,49 +82,34 @@ function CollapsibleSection({ title, links }: { title: string; links: { label: s
   );
 }
 
-export function Footer() {
+interface FooterProps {
+  stats?: {
+    models?: number;
+    benchmarks?: number;
+    evaluations?: number;
+    questions?: number;
+  } | null;
+}
+
+export function Footer({ stats }: FooterProps) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Footer stats mirror the live catalog so they never disagree with the hero.
+  const STATS = [
+    { icon: Cpu, label: "Models", value: stats?.models ?? 0, color: "#f59e0b" },
+    { icon: Database, label: "Benchmarks", value: stats?.benchmarks ?? 0, color: "#10b981" },
+    { icon: FileCheck, label: "Evaluations", value: stats?.evaluations ?? 0, color: "#60a5fa" },
+    { icon: HelpCircle, label: "Questions", value: stats?.questions ?? 0, color: "#a78bfa" },
+  ];
+
   return (
     <footer className="mt-auto relative">
-      {/* Animated gradient mesh background */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none z-0 opacity-20"
-        animate={{
-          background: [
-            "radial-gradient(ellipse 60% 40% at 20% 80%, rgba(245,158,11,0.15) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 80% 20%, rgba(16,185,129,0.1) 0%, transparent 60%)",
-            "radial-gradient(ellipse 60% 40% at 40% 70%, rgba(16,185,129,0.15) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 70% 30%, rgba(167,139,250,0.1) 0%, transparent 60%)",
-            "radial-gradient(ellipse 60% 40% at 60% 80%, rgba(167,139,250,0.12) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 30% 20%, rgba(245,158,11,0.1) 0%, transparent 60%)",
-            "radial-gradient(ellipse 60% 40% at 20% 80%, rgba(245,158,11,0.15) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 80% 20%, rgba(16,185,129,0.1) 0%, transparent 60%)",
-          ],
-        }}
-        transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-        aria-hidden="true"
-      />
-      {/* Enhanced SVG wave/gradient divider */}
-      <div className="footer-wave-v2">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="wave-grad-v2" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#f59e0b" stopOpacity="0" />
-              <stop offset="10%" stopColor="#f59e0b" stopOpacity="0.3" />
-              <stop offset="30%" stopColor="#10b981" stopOpacity="0.5" />
-              <stop offset="50%" stopColor="#a78bfa" stopOpacity="0.4" />
-              <stop offset="70%" stopColor="#10b981" stopOpacity="0.5" />
-              <stop offset="90%" stopColor="#f59e0b" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          {/* Multiple wave layers for depth */}
-          <path d="M0 24 Q120 8 240 24 T480 24 T720 24 T960 24 T1200 24 T1440 24 V48 H0 Z" fill="url(#wave-grad-v2)" opacity="0.6" />
-          <path d="M0 28 Q180 12 360 28 T720 28 T1080 28 T1440 28 V48 H0 Z" fill="url(#wave-grad-v2)" opacity="0.3" />
-          <path d="M0 32 Q200 20 400 32 T800 32 T1200 32 T1440 32 V48 H0 Z" fill="url(#wave-grad-v2)" opacity="0.15" />
-        </svg>
-      </div>
+      {/* Restrained top accent — single thin saffron→green line, no animated wave */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-[rgba(245,158,11,0.35)] to-transparent" aria-hidden="true" />
 
-      <div className="glass-card !rounded-none border-x-0 border-b-0 footer-animated-gradient footer-float-element">
+      <div className="border-t border-[rgba(255,255,255,0.05)] bg-[rgba(10,10,15,0.6)]">
         <div className="container mx-auto px-4">
           {/* Stats Summary Row */}
           <div className="py-5 border-b border-[rgba(255,255,255,0.04)]">
@@ -206,15 +183,15 @@ export function Footer() {
               <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium bg-[rgba(245,158,11,0.08)] border border-[rgba(245,158,11,0.2)] text-[#f59e0b]">
                 v2.1
               </span>
-              {/* Made in India badge */}
-              <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-medium bg-[rgba(16,185,129,0.08)] border border-[rgba(16,185,129,0.15)] text-[#10b981] glow-pulse-emerald">
-                Made in India 🇮🇳
+              {/* Made in India badge — static, no pulse */}
+              <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-medium bg-[rgba(16,185,129,0.08)] border border-[rgba(16,185,129,0.15)] text-[#10b981]">
+                Made in India
               </span>
             </div>
 
             <div className="flex items-center gap-5">
               <a
-                href="https://github.com/indicbench"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs text-[#55556a] hover:text-[#f59e0b] transition-colors"
@@ -223,7 +200,7 @@ export function Footer() {
                 GitHub
               </a>
               <a
-                href="#about"
+                href="/methodology"
                 className="inline-flex items-center gap-1.5 text-xs text-[#55556a] hover:text-[#f59e0b] transition-colors"
               >
                 <BookOpen className="h-3.5 w-3.5" />
@@ -237,18 +214,6 @@ export function Footer() {
                 Contact
               </a>
             </div>
-          </div>
-
-          {/* Social proof */}
-          <div className="py-3 border-t border-[rgba(255,255,255,0.04)] text-center">
-            <p className="text-[11px] text-[#55556a] italic">
-              Trusted by researchers at{" "}
-              <span className="text-[#8b8b9e] font-medium not-italic">IIT Delhi</span>,{" "}
-              <span className="text-[#8b8b9e] font-medium not-italic">IIT Bombay</span>,{" "}
-              <span className="text-[#8b8b9e] font-medium not-italic">IISc Bangalore</span>,{" "}
-              <span className="text-[#8b8b9e] font-medium not-italic">IIIT Hyderabad</span>
-              {" "}and 15+ Indian institutions
-            </p>
           </div>
 
           {/* Tech stack badges */}
@@ -281,10 +246,6 @@ export function Footer() {
                 <kbd className="px-1 py-0.5 rounded bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.08)] font-mono">⌘K</kbd>
                 to search
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
-                All systems operational
-              </span>
             </div>
 
             {/* Back to top */}
@@ -299,8 +260,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Animated gradient bottom edge */}
-        <div className="h-0.5 w-full footer-bottom-gradient" />
       </div>
     </footer>
   );

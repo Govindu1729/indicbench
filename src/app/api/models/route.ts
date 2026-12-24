@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getModels, parsePagination } from "@/lib/data";
+import { checkReadRateLimit } from "@/lib/api-gate";
 
 export async function GET(request: NextRequest) {
   try {
+    // Optional API-key tier; anonymous clients keep a lower limit
+    const gate = await checkReadRateLimit(request, "models");
+    if (!gate.allowed) return gate.response!;
+
     const { searchParams } = new URL(request.url);
     const pagination = parsePagination(searchParams, {
       limit: 100,

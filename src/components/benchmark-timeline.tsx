@@ -142,7 +142,7 @@ export function BenchmarkTimeline({
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <div className="relative mb-2 text-center">
-          <SectionNumber number="10" />
+          <SectionNumber number="15" />
           <motion.h2
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}

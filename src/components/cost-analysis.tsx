@@ -119,7 +119,7 @@ export function CostAnalysis({ modelsData, isLoading }: CostAnalysisProps) {
           </span>
         </motion.div>
         <div className="relative mb-2 text-center">
-          <SectionNumber number="10" />
+          <SectionNumber number="16" />
           <motion.h2
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}

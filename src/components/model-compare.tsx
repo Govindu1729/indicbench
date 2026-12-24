@@ -92,7 +92,7 @@ export function ModelCompare({ data, isLoading }: ModelCompareProps) {
       <div className="container mx-auto px-4 relative z-10">
         {/* Section title */}
         <div className="relative mb-2 text-center">
-          <SectionNumber number="06" />
+          <SectionNumber number="07" />
           <motion.h2
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}

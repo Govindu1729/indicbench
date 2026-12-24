@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpDown, Download, Loader2, Search, X, Star, Share2, GitCompareArrows } from "lucide-react";
 import { toast } from "sonner";
@@ -475,12 +476,12 @@ export function LeaderboardSection({
                   {/* Model name + provider + favorite */}
                   <div className="flex-1 min-w-[140px]">
                     <div className="flex items-center gap-1.5 mb-0.5">
-                      <button
-                        onClick={() => onModelClick?.(entry.model.id, entry.model.name)}
+                      <Link
+                        href={`/models/${entry.model.slug}`}
                         className="font-medium text-sm text-[#f5f5f7] hover:text-[#f59e0b] transition-colors text-left cursor-pointer"
                       >
                         {entry.model.name}
-                      </button>
+                      </Link>
                       <button
                         onClick={(e) => { e.stopPropagation(); toggleFavorite(entry.model.id); }}
                         className="shrink-0 transition-all hover:scale-110"

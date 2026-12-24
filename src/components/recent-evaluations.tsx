@@ -149,7 +149,7 @@ export function RecentEvaluations({ leaderboardData, benchmarksData, isLoading }
         {/* Section header */}
         <div className="text-center mb-10">
           <div className="relative flex items-center justify-center gap-3 mb-2">
-            <SectionNumber number="08" />
+            <SectionNumber number="12" />
             <h2 className="text-2xl font-bold md:text-3xl font-sans">
               Recent Evaluations
             </h2>

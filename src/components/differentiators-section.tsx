@@ -8,37 +8,32 @@ const DIFFERENTIATORS = [
   {
     icon: Flag,
     title: "India-First",
-    description: "Only benchmark suite designed specifically for Indian AI use cases — from IPC sections to UPI limits.",
+    description: "Built specifically for Indian AI use cases — IPC sections, UPI flows, Ayushman Bharat, NEP 2020 — not translated Western tests.",
     color: "#f59e0b",
-    emoji: "🇮🇳",
   },
   {
     icon: ShieldCheck,
     title: "Expert Validated",
-    description: "Every question reviewed by domain professionals — lawyers, doctors, financial analysts, educators.",
+    description: "Questions grounded in authoritative sources — Bare Acts, RBI circulars, NMC guidelines, NCERT curricula.",
     color: "#10b981",
-    emoji: "🏛️",
   },
   {
     icon: Globe,
     title: "Multi-Language",
-    description: "Benchmarks in Hindi, Tamil, Bengali, Telugu, Punjabi, and 10+ Indian languages.",
+    description: "Pure Hindi, Tamil, Bengali, Telugu and code-mixed Hinglish — India's languages, not just English.",
     color: "#8b5cf6",
-    emoji: "🌐",
   },
   {
     icon: Coins,
     title: "Cost-Aware Scoring",
-    description: "We measure not just accuracy, but also cost and latency — real-world metrics that matter for deployment.",
+    description: "Accuracy alone is not enough. We measure latency and token cost too — the metrics that decide deployment.",
     color: "#f97316",
-    emoji: "💰",
   },
   {
     icon: Unlock,
     title: "Open & Reproducible",
-    description: "All evaluation code and data publicly available for verification. No black boxes.",
+    description: "Evaluation code, prompts and provenance are public. Every score traces back to a real run.",
     color: "#0d9488",
-    emoji: "🔓",
   },
 ];
 
@@ -49,7 +44,7 @@ export function DifferentiatorsSection() {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="relative mb-2 text-center">
-          <SectionNumber number="02.5" />
+          <SectionNumber number="02" />
           <motion.h2
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -80,19 +75,15 @@ export function DifferentiatorsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="glass-card glass-card-hover glass-card-shine p-5 md:p-6 flex flex-col items-center text-center group"
+                className="glass-card glass-card-hover p-5 md:p-6 flex flex-col items-center text-center group"
               >
-                {/* Emoji badge */}
-                <div className="mb-3 text-2xl" aria-hidden="true">
-                  {diff.emoji}
-                </div>
-
-                {/* Icon with pulse */}
+                {/* Icon */}
                 <div
-                  className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl diff-icon-pulse"
+                  className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl border"
                   style={{
-                    backgroundColor: `${diff.color}15`,
+                    backgroundColor: `${diff.color}12`,
                     color: diff.color,
+                    borderColor: `${diff.color}25`,
                   }}
                 >
                   <Icon className="h-5 w-5" />

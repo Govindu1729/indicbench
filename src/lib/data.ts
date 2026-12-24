@@ -442,6 +442,136 @@ export async function getModels(options?: { pagination?: PaginationParams }) {
   };
 }
 
+/* ===== Single model detail ===== */
+
+export interface ModelDetail {
+  model: {
+    id: string;
+    slug: string;
+    name: string;
+    provider: string;
+    version: string | null;
+    description: string | null;
+  };
+  overallScore: number;
+  rank: number;
+  totalModels: number;
+  categoryScores: { slug: string; name: string; score: number }[];
+  benchmarkResults: {
+    benchmarkSlug: string;
+    benchmarkName: string;
+    categoryName: string;
+    categorySlug: string;
+    score: number;
+    accuracy: number | null;
+    f1Score: number | null;
+    latencyMs: number | null;
+    costUsd: number | null;
+    numCorrect: number | null;
+    numTotal: number | null;
+    source: string | null;
+    evaluatedAt: Date;
+  }[];
+}
+
+/**
+ * Full profile for one model: rank, category scores, and per-benchmark
+ * results with provenance. Returns null when the slug doesn't exist.
+ */
+export async function getModelDetail(slug: string): Promise<ModelDetail | null> {
+  const model = await db.aIModel.findUnique({ where: { slug } });
+  if (!model) return null;
+
+  const results = await db.evaluationResult.findMany({
+    where: { modelId: model.id },
+    include: { benchmark: { include: { category: true } } },
+    orderBy: { score: "desc" },
+  });
+
+  // Rank among all models that have results
+  const allResults = await db.evaluationResult.findMany({
+    include: { model: true },
+  });
+
+  const modelAvg = new Map<string, { total: number; count: number }>();
+  for (const r of allResults) {
+    const entry = modelAvg.get(r.modelId) ?? { total: 0, count: 0 };
+    entry.total += r.score;
+    entry.count += 1;
+    modelAvg.set(r.modelId, entry);
+  }
+
+  const ranked = [...modelAvg.entries()]
+    .map(([id, d]) => ({ id, avg: d.total / d.count }))
+    .sort((a, b) => b.avg - a.avg);
+
+  const rank = ranked.findIndex((e) => e.id === model.id) + 1;
+
+  // Category scores
+  const categoryScoresMap = new Map<
+    string,
+    { name: string; total: number; count: number }
+  >();
+  for (const r of results) {
+    const catSlug = r.benchmark.category.slug;
+    const entry = categoryScoresMap.get(catSlug) ?? {
+      name: r.benchmark.category.name,
+      total: 0,
+      count: 0,
+    };
+    entry.total += r.score;
+    entry.count += 1;
+    categoryScoresMap.set(catSlug, entry);
+  }
+
+  const categoryScores = [...categoryScoresMap.entries()].map(([slug, d]) => ({
+    slug,
+    name: d.name,
+    score: Math.round((d.total / d.count) * 100) / 100,
+  }));
+
+  const overallScore =
+    results.length > 0
+      ? Math.round((results.reduce((s, r) => s + r.score, 0) / results.length) * 100) / 100
+      : 0;
+
+  return {
+    model: {
+      id: model.id,
+      slug: model.slug,
+      name: model.name,
+      provider: model.provider,
+      version: model.version,
+      description: model.description,
+    },
+    overallScore,
+    rank: rank > 0 ? rank : ranked.length + 1,
+    totalModels: ranked.length,
+    categoryScores,
+    benchmarkResults: results.map((r) => ({
+      benchmarkSlug: r.benchmark.slug,
+      benchmarkName: r.benchmark.name,
+      categoryName: r.benchmark.category.name,
+      categorySlug: r.benchmark.category.slug,
+      score: r.score,
+      accuracy: r.accuracy,
+      f1Score: r.f1Score,
+      latencyMs: r.latencyMs,
+      costUsd: r.costUsd,
+      numCorrect: r.numCorrect,
+      numTotal: r.numTotal,
+      source: r.source,
+      evaluatedAt: r.evaluatedAt,
+    })),
+  };
+}
+
+/** All model slugs, for generateStaticParams / sitemap. */
+export async function getAllModelSlugs(): Promise<string[]> {
+  const models = await db.aIModel.findMany({ select: { slug: true } });
+  return models.map((m) => m.slug);
+}
+
 /* ===== Homepage initial data (server component) ===== */
 
 export interface InitialPageData {
