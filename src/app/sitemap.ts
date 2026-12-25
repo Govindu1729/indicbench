@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getAllModelSlugs } from "@/lib/data";
 
+// Generate per-request: the DB is only available at runtime (Docker/compose,
+// Vercel env), not necessarily at build time. Prerendering at build would
+// silently ship a static-only sitemap whenever the DB is unreachable then.
+export const dynamic = "force-dynamic";
+
 /**
  * Sitemap for SEO: homepage, methodology, and every model profile page.
  * Model slugs are DB-backed; if the database is unreachable the sitemap
